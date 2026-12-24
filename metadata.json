@@ -1,0 +1,6 @@
+{
+  "name": "Dapur Hijau",
+  "description": "Hidangan Nusantara hangat & autentik — pesan bakmi, menu keluarga, dan reservasi meja di Dapur Hijau.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

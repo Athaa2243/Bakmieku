@@ -1,0 +1,1203 @@
+<!DOCTYPE html><html class="light" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Dapur Hijau — Hidangan Nusantara Hangat &amp; Autentik</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#3c6843",
+            "tertiary-fixed": "#dde4de",
+            "outline-variant": "#c1c9be",
+            "secondary-fixed-dim": "#feb965",
+            "on-secondary-container": "#764800",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#9fd0a2",
+            "surface-container": "#e5f1e4",
+            "on-secondary-fixed": "#2b1700",
+            "surface-dim": "#d1ddd1",
+            "on-secondary-fixed-variant": "#663e00",
+            "secondary": "#865301",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#c1c8c3",
+            "primary": "#164221",
+            "on-surface": "#141e16",
+            "on-primary-fixed-variant": "#24502d",
+            "surface-container-high": "#e0ebde",
+            "on-tertiary-fixed": "#161d1a",
+            "tertiary": "#343b37",
+            "background": "#f1fdef",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#002109",
+            "on-tertiary-container": "#bec5bf",
+            "primary-container": "#2e5a36",
+            "surface-container-highest": "#dae6d9",
+            "on-background": "#141e16",
+            "on-error": "#ffffff",
+            "tertiary-container": "#4b524e",
+            "inverse-on-surface": "#e8f4e7",
+            "inverse-surface": "#29332a",
+            "primary-fixed": "#bdefbf",
+            "outline": "#727970",
+            "surface-bright": "#f1fdef",
+            "surface": "#f1fdef",
+            "on-surface-variant": "#414941",
+            "on-tertiary-fixed-variant": "#414844",
+            "surface-variant": "#dae6d9",
+            "inverse-primary": "#a2d2a5",
+            "primary-fixed-dim": "#a2d2a5",
+            "on-error-container": "#93000a",
+            "secondary-container": "#feb965",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#ffddb9",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#ebf7ea"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md-mobile": ["Fraunces"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Fraunces"],
+            "headline-lg-mobile": ["Fraunces"],
+            "headline-sm": ["Fraunces"],
+            "headline-md": ["Fraunces"]
+          },
+          "fontSize": {
+            "label-sm": ["0.75rem", { "lineHeight": "1.3", "fontWeight": "500" }],
+            "body-md": ["1rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["0.875rem", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md-mobile": ["1.75rem", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "label-lg": ["1rem", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["3rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["2.25rem", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["1.5rem", { "lineHeight": "1.35", "fontWeight": "500" }],
+            "headline-md": ["2.25rem", { "lineHeight": "1.3", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- 1. Header Navigasi Atas (TopNavBar) -->
+<header class="sticky top-0 z-50 w-full bg-surface dark:bg-surface-container shadow-sm transition-all duration-200">
+<div class="flex justify-between items-center w-full px-gutter py-space-md max-w-7xl mx-auto">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2 group cursor-pointer" href="#beranda" onclick="switchView('beranda'); return false;">
+<span class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight">Bakmie ku</span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-8">
+<a class="nav-link text-label-md font-label-md dark:text-inverse-primary transition-all duration-200 cursor-pointer text-primary font-bold border-b-2 border-primary pb-1" data-nav="beranda" href="#beranda" onclick="switchView('beranda'); return false;">Beranda</a>
+<a class="nav-link text-label-md font-label-md dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer text-on-surface-variant" data-nav="menu" href="#menu" onclick="switchView('menu'); return false;">Menu Lengkap</a>
+<a class="nav-link text-label-md font-label-md dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer text-on-surface-variant" data-nav="galeri" href="#galeri" onclick="switchView('galeri'); return false;">Galeri</a>
+<a class="nav-link text-label-md font-label-md dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer text-on-surface-variant" data-nav="tentang" href="#tentang" onclick="switchView('tentang'); return false;">Tentang Kami</a>
+<a class="nav-link text-label-md font-label-md dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer text-on-surface-variant" data-nav="reservasi" href="#reservasi" onclick="switchView('reservasi'); return false;">Reservasi</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-3">
+<button class="hidden sm:inline-flex items-center gap-1.5 text-label-md font-label-md text-primary hover:text-primary-container transition-colors px-3 py-1.5 rounded-full bg-surface-container-low cursor-pointer" onclick="openLokasiModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Lokasi Kami</span>
+</button>
+<button aria-label="Cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary transition-all duration-200 cursor-pointer" onclick="toggleCartDrawer(true)" type="button">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+<span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-secondary text-on-secondary text-[10px] font-bold flex items-center justify-center" id="cart-badge">2</span>
+</button>
+<!-- Mobile Menu Button -->
+<button aria-label="Menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-primary" onclick="toggleMobileMenu()" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-lowest border-t border-outline-variant px-gutter py-4 space-y-3" id="mobile-menu">
+<a class="block text-label-md font-label-md text-primary font-bold py-1" href="#beranda" onclick="switchView('beranda'); toggleMobileMenu(); return false;">Beranda</a>
+<a class="block text-label-md font-label-md text-on-surface-variant py-1" href="#menu" onclick="switchView('menu'); toggleMobileMenu(); return false;">Menu Lengkap</a>
+<a class="block text-label-md font-label-md text-on-surface-variant py-1" href="#galeri" onclick="switchView('galeri'); toggleMobileMenu(); return false;">Galeri</a>
+<a class="block text-label-md font-label-md text-on-surface-variant py-1" href="#tentang" onclick="switchView('tentang'); toggleMobileMenu(); return false;">Tentang Kami</a>
+<a class="block text-label-md font-label-md text-on-surface-variant py-1" href="#reservasi" onclick="switchView('reservasi'); toggleMobileMenu(); return false;">Reservasi</a>
+<button class="flex items-center gap-1.5 text-label-md font-label-md text-primary py-1" onclick="openLokasiModal(); toggleMobileMenu();" type="button">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>Lokasi Kami</span>
+</button>
+</div>
+</header>
+<main>
+<!-- ==================== VIEW 1: BERANDA (HOME) ==================== -->
+<div class="spa-view" id="view-beranda">
+<!-- 2. Hero Banner Lebar Penuh -->
+<section class="relative w-full bg-primary-container overflow-hidden" id="beranda">
+<div class="max-w-7xl mx-auto px-gutter py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left Promo Copy -->
+<div class="lg:col-span-6 text-on-primary space-y-5 z-10">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary text-primary-fixed text-label-sm font-label-sm" id="hero-badge">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+<span id="hero-badge-text">Promo Spesial Hari Ini</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-primary leading-tight" id="hero-title">
+              Kehangatan Bakmi Istimewa Dapur Hijau
+            </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-xl" id="hero-desc">
+              Nikmati perpaduan bakmi kenyal buatan sendiri, irisan bebek panggang, ayam kampung lembut, dan kuah kaldu rempah Nusantara.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<div class="bg-secondary-container text-on-secondary-fixed px-5 py-3 rounded-xl shadow-sm">
+<span class="block text-label-sm font-label-sm opacity-80">Mulai Dari</span>
+<span class="font-headline-sm text-headline-sm font-bold" id="hero-price">Rp 35rb-an</span>
+</div>
+<a class="inline-flex items-center gap-2 bg-surface-container-lowest text-primary font-label-lg text-label-lg font-semibold px-6 py-3.5 rounded-full shadow-sm hover:bg-primary-fixed transition-all duration-200 cursor-pointer" href="#menu" onclick="switchView('menu'); return false;">
+<span>Lihat Menu</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right Hero Dish Photo -->
+<div class="lg:col-span-6 relative">
+<div class="relative rounded-xl overflow-hidden shadow-lg aspect-[1.34/1] bg-primary">
+<img alt="Bakmi Istimewa Dapur Hijau" class="w-full h-full object-cover transition-opacity duration-300" id="hero-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW">
+<!-- Carousel Arrows -->
+<button aria-label="Slide Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest text-primary flex items-center justify-center shadow transition-all" onclick="prevHeroSlide()" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button aria-label="Slide Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-surface-container-lowest/80 hover:bg-surface-container-lowest text-primary flex items-center justify-center shadow transition-all" onclick="nextHeroSlide()" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Carousel Indicator Dots -->
+<div aria-label="Indikator Carousel" class="bg-surface py-4 flex justify-center items-center gap-2">
+<button aria-label="Slide 1" class="hero-dot w-2.5 h-2.5 rounded-full bg-primary transition-all" onclick="goToHeroSlide(0)" type="button"></button>
+<button aria-label="Slide 2" class="hero-dot w-2 h-2 rounded-full bg-outline-variant hover:bg-primary/60 transition-all" onclick="goToHeroSlide(1)" type="button"></button>
+<button aria-label="Slide 3" class="hero-dot w-2 h-2 rounded-full bg-outline-variant hover:bg-primary/60 transition-all" onclick="goToHeroSlide(2)" type="button"></button>
+<button aria-label="Slide 4" class="hero-dot w-2 h-2 rounded-full bg-outline-variant hover:bg-primary/60 transition-all" onclick="goToHeroSlide(3)" type="button"></button>
+<button aria-label="Slide 5" class="hero-dot w-2 h-2 rounded-full bg-outline-variant hover:bg-primary/60 transition-all" onclick="goToHeroSlide(4)" type="button"></button>
+</div>
+</section>
+<!-- 3. Bagian 'Penawaran Terbaik' -->
+<section class="relative max-w-7xl mx-auto px-gutter py-space-xl" id="promo">
+<div class="flex justify-between items-center mb-space-lg">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">Penawaran Terbaik</h2>
+<a class="inline-flex items-center gap-1 text-label-md font-label-md font-semibold text-primary hover:text-primary-container transition-colors cursor-pointer" href="#menu" onclick="switchView('menu'); return false;">
+<span>Lihat Semua Promo</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Promo Card -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col cursor-pointer group" onclick="addToCart('paket-keluarga', 'Paket Hemat Keluarga', 145000, 'https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW', '4 Porsi Bakmi + Pangsit + Es Teh'); toggleCartDrawer(true);">
+<div class="aspect-[16/10] w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Paket Hemat Keluarga Dapur Hijau" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_rUS_BxBSr6ZTUZ-MNgn-fQ3Z3zu8IlmuSAfsXU0FxpkXmSFCdlXmBiLKtIFqnMkiknC6Ae28DQxgTNk1OBkFk721RS58q-RxJHPF2Uu4TWtC2clvt7tpFq1dnZZaB_Fx_cfR7w-3_M6XtFLqH3kfx5klHB-UvZCyzrfRRd1A0TMVRbNTrzD8rHCkei_1qNEYpT3QZyKfE4D6PdunrNwmJLM-ZYJR9KtrJTQKRlE">
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+<div>
+<span class="inline-block text-label-sm font-label-sm font-semibold text-secondary mb-1">Promo Restoran</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Paket Hemat Keluarga</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">4 Porsi Bakmi Pilihan + Pangsit Goreng + 4 Es Teh Melati</p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">sell</span>
+<span>Berlaku hingga 31 Desember 2025</span>
+</div>
+<span class="text-label-md font-bold text-primary">Rp 145.000</span>
+</div>
+</div>
+</article>
+</div>
+<!-- Floating 'Pesan Sekarang' Button -->
+<button class="fixed right-4 bottom-6 md:right-8 md:bottom-8 z-40 inline-flex items-center gap-2 bg-primary text-on-primary font-label-md font-label-md font-semibold px-5 py-3 rounded-full shadow-lg hover:bg-primary-container transition-all duration-200 cursor-pointer" onclick="addToCart('paket-keluarga', 'Paket Hemat Keluarga', 145000, 'https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW', '4 Porsi Bakmi + Pangsit + Es Teh'); toggleCartDrawer(true);" type="button">
+<span class="material-symbols-outlined text-[20px]">moped</span>
+<span>Pesan Sekarang</span>
+</button>
+</section>
+<!-- 4. Bagian 'Rekomendasi' -->
+<section class="max-w-7xl mx-auto px-gutter py-space-xl" id="rekomendasi">
+<div class="flex justify-between items-center mb-space-lg">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">Rekomendasi</h2>
+<a class="inline-flex items-center gap-1 text-label-md font-label-md font-semibold text-primary hover:text-primary-container transition-colors cursor-pointer" href="#menu" onclick="switchView('menu'); return false;">
+<span>Lihat Semua Menu</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-6">
+<!-- Menu 1: Bakmi Istimewa -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col cursor-pointer" onclick="switchView('menu')">
+<div class="aspect-[1.34/1] w-full overflow-hidden bg-surface-container">
+<img alt="Bakmi Istimewa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW">
+</div>
+<div class="p-4 text-center flex-1 flex flex-col justify-between">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Bakmi Istimewa</h3>
+<span class="inline-block mt-2 text-label-sm font-label-sm font-bold text-secondary">#FAVORIT</span>
+</div>
+</article>
+<!-- Menu 2: Bakmi Spesial -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col cursor-pointer" onclick="switchView('menu')">
+<div class="aspect-[1.34/1] w-full overflow-hidden bg-surface-container">
+<img alt="Bakmi Spesial" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/ALJJyrAcxRlIsffTwCer-4zKjuIodLhcFAEYmArBBdbztNEYf9Hoi5l2bIpa6DnEg93Kt49xg8Za257wYyIUc1LM_giukpJlQqardU1C8fbU0c6pK4L-UqYNxWxhQKAHRSTx4ZhMcNMk-VrgSVpW-_aRwx1m2D3dCW24lN0yUyqd6wcVYo-RzE164-II_MCUZ2zdCQH7cfa5ZGeGXPM054vSbCLqiN00dJjKagWvl1SIoP36">
+</div>
+<div class="p-4 text-center flex-1 flex flex-col justify-between">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Bakmi Spesial</h3>
+<span class="inline-block mt-2 text-label-sm font-label-sm font-bold text-secondary">#FAVORIT</span>
+</div>
+</article>
+<!-- Menu 3: Bakmi Ayam Campur -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col cursor-pointer" onclick="switchView('menu')">
+<div class="aspect-[1.34/1] w-full overflow-hidden bg-surface-container">
+<img alt="Bakmi Ayam Campur" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/ALJJyrBswCuu1L074HaM6b24jIlLAAd89qDZuRRrMGbHjHQg-w-Drnx_G1S_jgM839MhrLej7oH-UsiYyKLnfanahTWYIbpYBBz_STI26tfbmVJKyP8gJ2uj1hnlfxL_7tvWHf9QL6exce3Wg6mu_Ou3RoDv5ySk-W9SXJD4GhGT0cPT6ia7sWW6J8UQgtLvktewoQ09LOvvPoA0ICddwXPaH0A_nFOxk6Ch9MwAqCSvqOKx">
+</div>
+<div class="p-4 text-center flex-1 flex flex-col justify-between">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Bakmi Ayam Campur</h3>
+<span class="inline-block mt-2 text-label-sm font-label-sm font-bold text-secondary">#FAVORIT</span>
+</div>
+</article>
+<!-- Menu 4: Pangsit Kuah -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col cursor-pointer" onclick="switchView('menu')">
+<div class="aspect-[1.34/1] w-full overflow-hidden bg-surface-container">
+<img alt="Pangsit Kuah" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/ALJJyrCpRX8H3dOfvngATjtMYyRPKLSjVBjnjtEWNKXA00J3GEtAW8MrcyuGM6kkhWsf6Bvp14cUPrBSg7p2Yv0v_VdLWO4Pa30EMQ857tbtCMlOZIy2LImg_U6-s8kyQLub4cFOftyBeV5O4H7_bQOk9wk4-3xxzAm3gp0bdtIl9k6TcnC1RhGehKKkrIFLupFiujJ3lFhr-zTEdw9-f-C1iau56MLxJeh0PoTgIGCNp_SO">
+</div>
+<div class="p-4 text-center flex-1 flex flex-col justify-between">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Pangsit Kuah</h3>
+<span class="inline-block mt-2 text-label-sm font-label-sm font-bold text-secondary">#FAVORIT</span>
+</div>
+</article>
+</div>
+</section>
+<!-- 5. Banner Sorotan Acara Spesial -->
+<section class="w-full bg-secondary-container py-12 md:py-16" id="acara">
+<div class="max-w-7xl mx-auto px-gutter grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left Photo Collage -->
+<div class="lg:col-span-7 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-2 rounded-xl shadow-md -rotate-2">
+<img class="w-full aspect-[4/3] object-cover rounded-lg" data-alt="Keluarga menikmati hidangan Dapur Hijau" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNbsmtgdldieIJsJkmsHlsobL4-QIr2EO3SZSjbsmWsK8HVYTJztABpImdusVs-_uItO1ev-46wYDBeCX_KjaTh3LfU_-I6_N5ZXu8SzJyC22Oc6hsattRcVq77mgR4NrObGO0Vb3EaQuBizF-3CK7RJFMKFOjxi6EJX5U2rCUgDNfcp6Ld-kUWoTM7XhrYvG7Jxf6LaFJCMn5FagzsQK6ypOQtmE1Rgh2i_UqRvU">
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-xl shadow-md rotate-2 mt-4">
+<img class="w-full aspect-[4/3] object-cover rounded-lg" data-alt="Perayaan spesial di Dapur Hijau" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWS32UIIiaurf-r7ephJnDFo8XVHcap5zDVrk0f82muYGATgDvhzg22kTh9TOPrTVOY407XbnLmC2QVUb84LIISgVNYipQ8KLDdYdhR460tCYDvp73dfECbAUSk8gRTsKnGkvckm8K0c0m-GI-6NAE5HwVHwVXKBBOcg5TUNLz8sMS9RoVAbCzT2AFkIelno09jTjIypqGVM8EiO1eyduMmwrYFdSGkVZ0mnTd4wQ">
+</div>
+</div>
+<!-- Right Copy -->
+<div class="lg:col-span-5 space-y-5 text-on-secondary-fixed">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-secondary-fixed">
+              Rayakan Momen Spesial Bersama Dapur Hijau
+            </h2>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+              Dari ulang tahun keluarga hingga acara kantor, kami siap menyajikan kehangatan hidangan Nusantara terbaik untuk setiap perayaan Anda.
+            </p>
+<div>
+<a class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-md font-label-md font-semibold px-6 py-3 rounded-full shadow-sm hover:bg-primary-container transition-all duration-200 cursor-pointer" href="#reservasi" onclick="switchView('reservasi'); return false;">
+<span>Informasi Lebih Lanjut</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Bagian Aplikasi Mobile -->
+<section class="w-full bg-surface-container-low py-12 md:py-16">
+<div class="max-w-7xl mx-auto px-gutter grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-6 space-y-5">
+<h2 class="font-headline-md-mobile text-headline-md-mobile md:font-headline-md md:text-headline-md text-on-surface">
+              Lebih dekat dengan Dapur Hijau dengan aplikasi terkini
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Pesan lebih cepat, kumpulkan poin loyalitas, dan nikmati berbagai promo eksklusif langsung dari genggaman Anda.
+            </p>
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<button class="inline-flex items-center gap-2.5 bg-on-surface text-surface-container-lowest px-5 py-2.5 rounded-xl hover:bg-primary transition-colors cursor-pointer" onclick="showToast('Aplikasi Dapur Hijau segera hadir di Google Play!')" type="button">
+<span class="material-symbols-outlined text-[24px]">play_arrow</span>
+<div class="text-left leading-tight">
+<span class="block text-[10px] opacity-80">Dapatkan di</span>
+<span class="block text-label-md font-label-md font-semibold">Google Play</span>
+</div>
+</button>
+<button class="inline-flex items-center gap-2.5 bg-on-surface text-surface-container-lowest px-5 py-2.5 rounded-xl hover:bg-primary transition-colors cursor-pointer" onclick="showToast('Aplikasi Dapur Hijau segera hadir di App Store!')" type="button">
+<span class="material-symbols-outlined text-[24px]">phone_iphone</span>
+<div class="text-left leading-tight">
+<span class="block text-[10px] opacity-80">Unduh di</span>
+<span class="block text-label-md font-label-md font-semibold">App Store</span>
+</div>
+</button>
+</div>
+</div>
+<div class="md:col-span-6 flex justify-center">
+<div class="w-full max-w-md rounded-xl overflow-hidden shadow-md bg-surface-container-lowest p-3">
+<img class="w-full aspect-[4/3] object-cover rounded-lg" data-alt="Aplikasi Mobile Dapur Hijau" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLVcaOCDlYrzMuV114vWXMkH3BlVN2gFrUFaUPtfs_-GvUwwbtoyDmik9CTVu1H2OzsNXWWi31Fo1UCdLixNGNaXXaM93-a_ZOwoFTifYE8GI79t8NZoSyMsQadLrGjd7YU9auVU3vYLHP7ECMgYh7zeHLIma7c_7uDlKTNkIdbtBu-wHzKYzNsOlcNZnXrQaWsFWyAm3RmQwtIIr8wYKT7cuWiMgnxYvUR9b2xok">
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Bagian Media Sosial -->
+<section class="max-w-7xl mx-auto px-gutter py-space-xl" id="galeri-home">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-space-lg">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">
+            Ikuti Instagram <a class="text-primary hover:underline cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">@dapurhijau.id</a>
+</h2>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+<a class="aspect-square rounded-xl overflow-hidden bg-surface-container group cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Bakmi Kuah Hangat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb4rXwOP954M2xnopGgbbFwVrTExM-wvcsN6bHkuJ89psWHpheWOCWFns4ObbMsm54-myAEVpHRjkp_jyjpeD-KuRV3t6TFG0pfo-iyi5md1PUsNK8hFpuuyl1K1XOpBcyPg5pz0uylLQz9u-OLAKlZcDwzfBqFgJ0LwviuQAry-iliez4nOVFiF384RYmybrFgdMUJFglpubDbCExFfCIcKnKIQw-bqgk6ng-zak">
+</a>
+<a class="aspect-square rounded-xl overflow-hidden bg-surface-container group cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Pangsit Goreng Renyah" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp4c2_CNRHh1kQ4wcVq9xQ_XIXBRduRirnwOQh9fHKr-ntgYo-4EFzAYlnarlx1G5uh_sH1zHhvGtn_bn0zDQ5x7vAu6GFXXGXLzjXN0ocnUULEvRmqGqqeed2L4WjGvASZpWvHGy-0vurCud6QVLR28QvBemA_QgucZ2Nis-OJfgJbfINf7dcvf9Vw_0D7v1nJWv8WxSYFYEGfeFPKUW8duKVRGTMeR_NhB0e97Y">
+</a>
+<a class="aspect-square rounded-xl overflow-hidden bg-surface-container group cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Suasana Restoran Dapur Hijau" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmUlOlDya7IQIfo50s_huVpWFtnExJx8vLO0nomyrLdhLnYXgmtF74SLZPb-IayEwHzWYhIYy-SpHRty36Q7x0XPvkCveakvVSbGDJIBOPK_zO9XYHsJjHNVUZIlKf8_Sz8XuojwemaBaJAzSARE7xKaDCz0t8__KQTs82sDCegM337KrHguZHlE5E3qJgnH_muU8lV9Dasjty65F-eQ8BzEc5xpYaCj-7m2rd6OU">
+</a>
+<a class="aspect-square rounded-xl overflow-hidden bg-surface-container group cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Nasi Box Ayam Bakar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKzVpzwnlM_xJPxBuASv5il18nifxbWCmEcIlxIZ8yjI3yuNRncIk2yFYsPovykAiWtq-ZYX3-uX1ZN9BvS8hP_4RLPuO-9jj5LcKuLjIbvEeKWkF0mTCgZ0fDGNRtWGH0HSNlpebp3pjDlFJdyistZGPM8VNtlDWjhYBBh1jBgJm7A269uCX8X8MNxybaIgU7TBZwfrVjeuxnGX63AyPolHDQ1P7xnTNkOdT0nI8">
+</a>
+<a class="aspect-square rounded-xl overflow-hidden bg-surface-container group col-span-2 sm:col-span-1 cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Es Teh Serai Pandan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz1Y8BUnTjaYyTjwKffkPF5NDeQuLCiEgZvNDGEyN_mXV_r0gHNWdnuFZ1TPjKQGNAbDORTKlwTOtVQ_Uu782acXoe9cBLLCeK1dD9AC1bu-HG7fGhO7Jy73mG9BH-yP4yuMshFMvFUgSr1-IriCpofRlMcBGTBiEtL116X4Q9ns60N82fGCCSxSzG9yQ_ZTqKvgkxMLCzdevNTjGmma5B63NFdAW1nz99DDNtm8M">
+</a>
+</div>
+</section>
+</div>
+<!-- ==================== VIEW 2: MENU LENGKAP ==================== -->
+<div class="spa-view max-w-7xl mx-auto px-gutter py-space-xl hidden" id="view-menu">
+<div class="mb-8">
+<span class="text-label-sm font-bold text-secondary uppercase tracking-wider">Daftar Menu</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-1">Menu Lengkap Dapur Hijau</h1>
+<p class="text-body-md text-on-surface-variant mt-2">Pilih hidangan favorit Anda, sesuaikan jenis mie, dan pesan langsung.</p>
+</div>
+<!-- Search & Category Filter -->
+<div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-8">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-primary text-body-sm" id="menu-search" oninput="renderMenuGrid()" placeholder="Cari bakmi, nasi, pangsit, atau minuman..." type="text">
+</div>
+<div class="flex flex-wrap gap-2" id="menu-categories">
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-semibold transition-colors cursor-pointer bg-primary text-on-primary" data-cat="Semua" onclick="setMenuCategory('Semua')">Semua</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-semibold hover:bg-surface-container transition-colors cursor-pointer bg-surface-container-low text-on-surface-variant" data-cat="Bakmi &amp; Mie" onclick="setMenuCategory('Bakmi &amp; Mie')">Bakmi &amp; Mie</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-semibold hover:bg-surface-container transition-colors cursor-pointer bg-surface-container-low text-on-surface-variant" data-cat="Nasi &amp; Lauk" onclick="setMenuCategory('Nasi &amp; Lauk')">Nasi &amp; Lauk</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-semibold hover:bg-surface-container transition-colors cursor-pointer bg-surface-container-low text-on-surface-variant" data-cat="Kuah &amp; Ekstra" onclick="setMenuCategory('Kuah &amp; Ekstra')">Kuah &amp; Ekstra</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-semibold hover:bg-surface-container transition-colors cursor-pointer bg-surface-container-low text-on-surface-variant" data-cat="Minuman" onclick="setMenuCategory('Minuman')">Minuman</button>
+</div>
+</div>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-grid">
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW" alt="Bakmi Istimewa" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Bakmi &amp; Mie</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Bakmi Istimewa</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Bakmi dengan topping bebek panggang, ayam kampung, dan ayam cincang.</p>
+            </div>
+            <div class="space-y-3">
+              
+                <select id="noodle-bakmi-istimewa" class="w-full text-body-sm rounded-lg border-outline-variant focus:border-primary focus:ring-primary">
+                  <option value="Bakmie Halus|0">Bakmie Halus</option>
+                  <option value="Bakmie Karet|2000">Bakmie Karet (+Rp 2.000)</option>
+                  <option value="Bihun|0">Bihun</option>
+                  <option value="Kwetiau|0">Kwetiau</option>
+                </select>
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 48.000</span>
+                <button onclick="addMenuItemToCart('bakmi-istimewa')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcxRlIsffTwCer-4zKjuIodLhcFAEYmArBBdbztNEYf9Hoi5l2bIpa6DnEg93Kt49xg8Za257wYyIUc1LM_giukpJlQqardU1C8fbU0c6pK4L-UqYNxWxhQKAHRSTx4ZhMcNMk-VrgSVpW-_aRwx1m2D3dCW24lN0yUyqd6wcVYo-RzE164-II_MCUZ2zdCQH7cfa5ZGeGXPM054vSbCLqiN00dJjKagWvl1SIoP36" alt="Bakmi Spesial" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Bakmi &amp; Mie</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Bakmi Spesial</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Perpaduan bebek panggang madu dan ayam kampung rebus yang lembut.</p>
+            </div>
+            <div class="space-y-3">
+              
+                <select id="noodle-bakmi-spesial" class="w-full text-body-sm rounded-lg border-outline-variant focus:border-primary focus:ring-primary">
+                  <option value="Bakmie Halus|0">Bakmie Halus</option>
+                  <option value="Bakmie Karet|2000">Bakmie Karet (+Rp 2.000)</option>
+                  <option value="Bihun|0">Bihun</option>
+                  <option value="Kwetiau|0">Kwetiau</option>
+                </select>
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 45.000</span>
+                <button onclick="addMenuItemToCart('bakmi-spesial')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBswCuu1L074HaM6b24jIlLAAd89qDZuRRrMGbHjHQg-w-Drnx_G1S_jgM839MhrLej7oH-UsiYyKLnfanahTWYIbpYBBz_STI26tfbmVJKyP8gJ2uj1hnlfxL_7tvWHf9QL6exce3Wg6mu_Ou3RoDv5ySk-W9SXJD4GhGT0cPT6ia7sWW6J8UQgtLvktewoQ09LOvvPoA0ICddwXPaH0A_nFOxk6Ch9MwAqCSvqOKx" alt="Bakmi Ayam Campur" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Bakmi &amp; Mie</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Bakmi Ayam Campur</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Bakmi klasik dengan ayam kampung suwir dan ayam cincang gurih.</p>
+            </div>
+            <div class="space-y-3">
+              
+                <select id="noodle-bakmi-ayam-campur" class="w-full text-body-sm rounded-lg border-outline-variant focus:border-primary focus:ring-primary">
+                  <option value="Bakmie Halus|0">Bakmie Halus</option>
+                  <option value="Bakmie Karet|2000">Bakmie Karet (+Rp 2.000)</option>
+                  <option value="Bihun|0">Bihun</option>
+                  <option value="Kwetiau|0">Kwetiau</option>
+                </select>
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 35.000</span>
+                <button onclick="addMenuItemToCart('bakmi-ayam-campur')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0TOyUG6Smne_BJRCnRD473Qf2f28yiHem7fdkeKPEh_-zhVNzKGzi3JunjW3fwHXliq10Q93-0KV9o384QXxXFzM5qJQ9I8rK_FtGDS7T1vkaDJmCDyHvwKQhJqiBoe9GgIsowBc24G2p1T5Yq6mZvsuXrXe9l3v7oH2sBivPv2OSg3ewx_dtDjDPpFLF6iW6ynChwsJVX83ufPvVysu2dKuQer4cfaaJpPwfPjjU" alt="Nasi Liwet Sunda Komplit" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Nasi &amp; Lauk</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Nasi Liwet Sunda Komplit</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Nasi liwet daun pisang dengan ayam goreng, tahu, tempe, dan sambal.</p>
+            </div>
+            <div class="space-y-3">
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 55.000</span>
+                <button onclick="addMenuItemToCart('nasi-liwet')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxqotxK1ot1MxBftQbugy7OBCTL5MK4B0cRHN7PBJW412Wz3VCJYqTiKqMVyrT8tJKx9XVuAoSEX8bhepTSWUMaNBTS-VmZ0Wj7n9PRgMiQy0mqtafw_wUlUdmYeeCsU839zQLizxXN8KrCcAiqTvEwoBa9zpAnBgIgoIOst2LfEbuj0FO6CiMc2glCiMgeb90D1gAelrLUQwFzCgZ9fIX12cJp4_HxkvEFGKoySNA" alt="Ayam Bakar Madu Kampung" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Nasi &amp; Lauk</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Ayam Bakar Madu Kampung</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Ayam kampung bakar oles madu dengan lalapan segar dan sambal kecap.</p>
+            </div>
+            <div class="space-y-3">
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 48.000</span>
+                <button onclick="addMenuItemToCart('ayam-bakar-madu')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOWaskv0chLqWUObztG_BAOr34KQAPk5ephb6-bk6rzHsVlX-V-o8Y0bp0Q2sHKWwp6_30V_0qeHjlElTLy6kyd3aVZWMvJaNMXhalYfy6P5QVas8IvFKAm48E3pNYPg3w8N3q7nknIlS5dGHwBBcdpIzqXPApYwoXK71NmO9YfWl1Vv7-QHWTw47hfJb76hnUZHsucKqdJxk5iGWSNdPRPVMGUFoFIp1ecBBFiKC8" alt="Sop Buntut Sapi Rempah" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Nasi &amp; Lauk</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Sop Buntut Sapi Rempah</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Sop buntut empuk kuah rempah Nusantara lengkap dengan emping.</p>
+            </div>
+            <div class="space-y-3">
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 75.000</span>
+                <button onclick="addMenuItemToCart('sop-buntut')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpRX8H3dOfvngATjtMYyRPKLSjVBjnjtEWNKXA00J3GEtAW8MrcyuGM6kkhWsf6Bvp14cUPrBSg7p2Yv0v_VdLWO4Pa30EMQ857tbtCMlOZIy2LImg_U6-s8kyQLub4cFOftyBeV5O4H7_bQOk9wk4-3xxzAm3gp0bdtIl9k6TcnC1RhGehKKkrIFLupFiujJ3lFhr-zTEdw9-f-C1iau56MLxJeh0PoTgIGCNp_SO" alt="Pangsit Kuah" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Kuah &amp; Ekstra</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Pangsit Kuah</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">6 buah pangsit rebus isi ayam udang dalam kuah kaldu bening.</p>
+            </div>
+            <div class="space-y-3">
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 28.000</span>
+                <button onclick="addMenuItemToCart('pangsit-kuah')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz1Y8BUnTjaYyTjwKffkPF5NDeQuLCiEgZvNDGEyN_mXV_r0gHNWdnuFZ1TPjKQGNAbDORTKlwTOtVQ_Uu782acXoe9cBLLCeK1dD9AC1bu-HG7fGhO7Jy73mG9BH-yP4yuMshFMvFUgSr1-IriCpofRlMcBGTBiEtL116X4Q9ns60N82fGCCSxSzG9yQ_ZTqKvgkxMLCzdevNTjGmma5B63NFdAW1nz99DDNtm8M" alt="Es Teh Serai Pandan" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Minuman</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Es Teh Serai Pandan</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Teh melati segar dengan aroma serai dan daun pandan alami.</p>
+            </div>
+            <div class="space-y-3">
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 15.000</span>
+                <button onclick="addMenuItemToCart('es-teh-serai')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz1Y8BUnTjaYyTjwKffkPF5NDeQuLCiEgZvNDGEyN_mXV_r0gHNWdnuFZ1TPjKQGNAbDORTKlwTOtVQ_Uu782acXoe9cBLLCeK1dD9AC1bu-HG7fGhO7Jy73mG9BH-yP4yuMshFMvFUgSr1-IriCpofRlMcBGTBiEtL116X4Q9ns60N82fGCCSxSzG9yQ_ZTqKvgkxMLCzdevNTjGmma5B63NFdAW1nz99DDNtm8M" alt="Es Jeruk Peras Murni" class="w-full h-full object-cover">
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">Minuman</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">Es Jeruk Peras Murni</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">Jeruk peras segar tanpa pemanis buatan.</p>
+            </div>
+            <div class="space-y-3">
+              
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">Rp 18.000</span>
+                <button onclick="addMenuItemToCart('es-jeruk-murni')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+</div>
+<!-- ==================== VIEW 3: GALERI ==================== -->
+<div class="spa-view max-w-7xl mx-auto px-gutter py-space-xl hidden" id="view-galeri">
+<div class="mb-8">
+<span class="text-label-sm font-bold text-secondary uppercase tracking-wider">Momen &amp; Hidangan</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-1">Galeri Dapur Hijau</h1>
+<p class="text-body-md text-on-surface-variant mt-2">Kehangatan setiap mangkuk dan suasana nyaman di cabang-cabang kami.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<img alt="Bakmi Istimewa" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW">
+<p class="p-3 text-label-md font-semibold text-on-surface">Bakmi Istimewa Bebek Panggang</p>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<img alt="Nasi Liwet Sunda" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB0TOyUG6Smne_BJRCnRD473Qf2f28yiHem7fdkeKPEh_-zhVNzKGzi3JunjW3fwHXliq10Q93-0KV9o384QXxXFzM5qJQ9I8rK_FtGDS7T1vkaDJmCDyHvwKQhJqiBoe9GgIsowBc24G2p1T5Yq6mZvsuXrXe9l3v7oH2sBivPv2OSg3ewx_dtDjDPpFLF6iW6ynChwsJVX83ufPvVysu2dKuQer4cfaaJpPwfPjjU">
+<p class="p-3 text-label-md font-semibold text-on-surface">Nasi Liwet Sunda Komplit</p>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<img alt="Ayam Bakar Madu" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAxqotxK1ot1MxBftQbugy7OBCTL5MK4B0cRHN7PBJW412Wz3VCJYqTiKqMVyrT8tJKx9XVuAoSEX8bhepTSWUMaNBTS-VmZ0Wj7n9PRgMiQy0mqtafw_wUlUdmYeeCsU839zQLizxXN8KrCcAiqTvEwoBa9zpAnBgIgoIOst2LfEbuj0FO6CiMc2glCiMgeb90D1gAelrLUQwFzCgZ9fIX12cJp4_HxkvEFGKoySNA">
+<p class="p-3 text-label-md font-semibold text-on-surface">Ayam Bakar Madu Kampung</p>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<img alt="Sop Buntut Sapi" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCOWaskv0chLqWUObztG_BAOr34KQAPk5ephb6-bk6rzHsVlX-V-o8Y0bp0Q2sHKWwp6_30V_0qeHjlElTLy6kyd3aVZWMvJaNMXhalYfy6P5QVas8IvFKAm48E3pNYPg3w8N3q7nknIlS5dGHwBBcdpIzqXPApYwoXK71NmO9YfWl1Vv7-QHWTw47hfJb76hnUZHsucKqdJxk5iGWSNdPRPVMGUFoFIp1ecBBFiKC8">
+<p class="p-3 text-label-md font-semibold text-on-surface">Sop Buntut Sapi Rempah</p>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<img alt="Bakmi Spesial" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAcxRlIsffTwCer-4zKjuIodLhcFAEYmArBBdbztNEYf9Hoi5l2bIpa6DnEg93Kt49xg8Za257wYyIUc1LM_giukpJlQqardU1C8fbU0c6pK4L-UqYNxWxhQKAHRSTx4ZhMcNMk-VrgSVpW-_aRwx1m2D3dCW24lN0yUyqd6wcVYo-RzE164-II_MCUZ2zdCQH7cfa5ZGeGXPM054vSbCLqiN00dJjKagWvl1SIoP36">
+<p class="p-3 text-label-md font-semibold text-on-surface">Bakmi Spesial Dapur Hijau</p>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container-lowest">
+<img alt="Pangsit Kuah" class="w-full aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCpRX8H3dOfvngATjtMYyRPKLSjVBjnjtEWNKXA00J3GEtAW8MrcyuGM6kkhWsf6Bvp14cUPrBSg7p2Yv0v_VdLWO4Pa30EMQ857tbtCMlOZIy2LImg_U6-s8kyQLub4cFOftyBeV5O4H7_bQOk9wk4-3xxzAm3gp0bdtIl9k6TcnC1RhGehKKkrIFLupFiujJ3lFhr-zTEdw9-f-C1iau56MLxJeh0PoTgIGCNp_SO">
+<p class="p-3 text-label-md font-semibold text-on-surface">Pangsit Kuah Hangat</p>
+</div>
+</div>
+</div>
+<!-- ==================== VIEW 4: TENTANG KAMI ==================== -->
+<div class="spa-view max-w-7xl mx-auto px-gutter py-space-xl hidden" id="view-tentang">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-6 space-y-5">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-sm font-bold">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+            100% Halal Indonesia
+          </span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Cerita di Balik Dapur Hijau</h1>
+<p class="text-body-lg text-on-surface-variant">
+            Sejak berdiri, Dapur Hijau berkomitmen menghadirkan kehangatan masakan Nusantara dan bakmi autentik dengan bahan-bahan lokal segar pilihan setiap hari.
+          </p>
+<p class="text-body-md text-on-surface-variant">
+            Setiap helai bakmi kami dibuat segar setiap pagi tanpa bahan pengawet, dipadukan dengan kaldu rempah yang dimasak perlahan selama 8 jam untuk cita rasa yang kaya dan menenangkan.
+          </p>
+<div class="grid grid-cols-3 gap-4 pt-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl text-center shadow-sm">
+<span class="block font-headline-sm font-bold text-primary">100%</span>
+<span class="text-label-sm text-on-surface-variant">Bahan Segar</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl text-center shadow-sm">
+<span class="block font-headline-sm font-bold text-primary">Halal</span>
+<span class="text-label-sm text-on-surface-variant">Tersertifikasi</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl text-center shadow-sm">
+<span class="block font-headline-sm font-bold text-primary">3 Kota</span>
+<span class="text-label-sm text-on-surface-variant">Cabang Aktif</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6">
+<img alt="Hidangan Dapur Hijau" class="w-full rounded-xl shadow-lg aspect-[4/3] object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB0TOyUG6Smne_BJRCnRD473Qf2f28yiHem7fdkeKPEh_-zhVNzKGzi3JunjW3fwHXliq10Q93-0KV9o384QXxXFzM5qJQ9I8rK_FtGDS7T1vkaDJmCDyHvwKQhJqiBoe9GgIsowBc24G2p1T5Yq6mZvsuXrXe9l3v7oH2sBivPv2OSg3ewx_dtDjDPpFLF6iW6ynChwsJVX83ufPvVysu2dKuQer4cfaaJpPwfPjjU">
+</div>
+</div>
+</div>
+<!-- ==================== VIEW 5: RESERVASI ==================== -->
+<div class="spa-view max-w-3xl mx-auto px-gutter py-space-xl hidden" id="view-reservasi">
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-6 md:p-10">
+<span class="text-label-sm font-bold text-secondary uppercase tracking-wider">Pesan Tempat</span>
+<h1 class="font-headline-md text-headline-md text-on-surface mt-1">Reservasi Meja</h1>
+<p class="text-body-md text-on-surface-variant mt-2 mb-6">Pastikan meja Anda tersedia untuk makan siang keluarga, rapat kantor, atau perayaan spesial.</p>
+<form class="space-y-4" onsubmit="submitReservation(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-semibold mb-1">Nama Lengkap</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary" id="res-name" placeholder="Contoh: Budi Santoso" required="" type="text">
+</div>
+<div>
+<label class="block text-label-md font-semibold mb-1">Nomor WhatsApp</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary" id="res-phone" placeholder="0812-3456-7890" required="" type="tel">
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div>
+<label class="block text-label-md font-semibold mb-1">Tanggal</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary" id="res-date" required="" type="date">
+</div>
+<div>
+<label class="block text-label-md font-semibold mb-1">Jam</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary" id="res-time" required="" type="time" value="18:30">
+</div>
+<div>
+<label class="block text-label-md font-semibold mb-1">Jumlah Tamu</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary" id="res-guests">
+<option value="2">2 Orang</option>
+<option selected="" value="4">4 Orang</option>
+<option value="6">6 Orang</option>
+<option value="10">10+ Orang (Acara)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-semibold mb-1">Cabang Pilihan</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary" id="res-branch">
+<option>Dapur Hijau Jakarta Selatan (Kemang)</option>
+<option>Dapur Hijau Pondok Kelapa</option>
+<option>Dapur Hijau Bandung (Dago)</option>
+</select>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-lg font-semibold py-3 rounded-full hover:bg-primary-container transition-colors cursor-pointer" type="submit">
+            Konfirmasi Reservasi
+          </button>
+</form>
+<div class="hidden mt-6 p-4 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center gap-3" id="res-success">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="text-body-sm font-medium" id="res-success-text"></span>
+</div>
+</div>
+</div>
+</main>
+<!-- 8. Footer Lengkap -->
+<footer class="w-full bg-surface-container-high dark:bg-inverse-surface" id="lokasi">
+<div class="w-full px-gutter py-space-xl max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-space-lg">
+<!-- Brand & Halal -->
+<div class="space-y-3">
+<a class="inline-flex items-center gap-2 cursor-pointer" href="#beranda" onclick="switchView('beranda'); return false;">
+<span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">Dapur Hijau</span>
+</a>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-xs">
+          Kehangatan masakan Nusantara autentik dengan bahan segar pilihan setiap hari.
+        </p>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary text-label-sm font-label-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Halal Indonesia</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-body-sm font-body-sm">
+<button class="text-left text-on-surface-variant dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer" onclick="openLokasiModal()" type="button">Jam Operasional</button>
+<button class="text-left text-on-surface-variant dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer" onclick="openLokasiModal()" type="button">Lokasi &amp; Kontak</button>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer" href="#tentang" onclick="switchView('tentang'); return false;">Tentang Kami</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary transition-colors duration-200 cursor-pointer" href="#reservasi" onclick="switchView('reservasi'); return false;">Reservasi</a>
+</div>
+<!-- Social & App -->
+<div class="space-y-3">
+<span class="block text-label-md font-label-md font-semibold text-on-surface">Ikuti Kami</span>
+<div class="flex items-center gap-2">
+<a aria-label="Instagram" class="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</a>
+<a aria-label="Facebook" class="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors cursor-pointer" href="#galeri" onclick="switchView('galeri'); return false;">
+<span class="material-symbols-outlined text-[18px]">public</span>
+</a>
+<button aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors cursor-pointer" onclick="openLokasiModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-highest py-4 text-center">
+<p class="text-body-sm font-body-sm text-on-surface-variant">© 2025 Dapur Hijau. Hak cipta dilindungi.</p>
+</div>
+</footer>
+<!-- ==================== MODAL: LOKASI KAMI ==================== -->
+<div class="fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-xs flex items-center justify-center p-4 hidden" id="lokasi-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-6 shadow-xl space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Lokasi Cabang Dapur Hijau</h3>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container cursor-pointer" onclick="closeLokasiModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-3">
+<div class="p-4 rounded-xl bg-surface-container-low">
+<h4 class="font-semibold text-primary">1. Jakarta Selatan (Kemang)</h4>
+<p class="text-body-sm text-on-surface-variant">Jl. Kemang Raya No. 45, Jakarta Selatan</p>
+<p class="text-label-sm text-secondary font-medium mt-1">Buka Setiap Hari: 10.00 - 22.00 WIB</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low">
+<h4 class="font-semibold text-primary">2. Pondok Kelapa</h4>
+<p class="text-body-sm text-on-surface-variant">Jl. Pondok Kelapa Raya Blok C4, Jakarta Timur</p>
+<p class="text-label-sm text-secondary font-medium mt-1">Buka Setiap Hari: 10.00 - 22.00 WIB</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low">
+<h4 class="font-semibold text-primary">3. Bandung (Dago)</h4>
+<p class="text-body-sm text-on-surface-variant">Jl. Ir. H. Juanda No. 112, Bandung</p>
+<p class="text-label-sm text-secondary font-medium mt-1">Buka Setiap Hari: 09.30 - 22.00 WIB</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+<div class="fixed inset-0 z-50 bg-on-surface/50 backdrop-blur-xs flex justify-end hidden" id="cart-drawer">
+<div class="bg-surface-container-lowest w-full max-w-md h-full flex flex-col shadow-2xl">
+<div class="p-5 border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Keranjang Pesanan</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container cursor-pointer" onclick="toggleCartDrawer(false)" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-5 space-y-4" id="cart-items">
+        <div class="flex gap-3 items-center bg-surface-container-low p-3 rounded-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW" alt="Bakmi Istimewa" class="w-16 h-16 rounded-lg object-cover">
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-on-surface truncate">Bakmi Istimewa</h4>
+            <p class="text-label-sm text-on-surface-variant">Bakmie Halus</p>
+            <p class="text-label-md font-bold text-primary mt-0.5">Rp 48.000</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateCartQty('bakmi-istimewa-Bakmie Halus', -1)" type="button" class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-xs cursor-pointer">-</button>
+            <span class="text-label-md font-bold w-4 text-center">1</span>
+            <button onclick="updateCartQty('bakmi-istimewa-Bakmie Halus', 1)" type="button" class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-xs cursor-pointer">+</button>
+          </div>
+        </div>
+      
+        <div class="flex gap-3 items-center bg-surface-container-low p-3 rounded-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpRX8H3dOfvngATjtMYyRPKLSjVBjnjtEWNKXA00J3GEtAW8MrcyuGM6kkhWsf6Bvp14cUPrBSg7p2Yv0v_VdLWO4Pa30EMQ857tbtCMlOZIy2LImg_U6-s8kyQLub4cFOftyBeV5O4H7_bQOk9wk4-3xxzAm3gp0bdtIl9k6TcnC1RhGehKKkrIFLupFiujJ3lFhr-zTEdw9-f-C1iau56MLxJeh0PoTgIGCNp_SO" alt="Pangsit Kuah" class="w-16 h-16 rounded-lg object-cover">
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-on-surface truncate">Pangsit Kuah</h4>
+            
+            <p class="text-label-md font-bold text-primary mt-0.5">Rp 28.000</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateCartQty('pangsit-kuah', -1)" type="button" class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-xs cursor-pointer">-</button>
+            <span class="text-label-md font-bold w-4 text-center">1</span>
+            <button onclick="updateCartQty('pangsit-kuah', 1)" type="button" class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-xs cursor-pointer">+</button>
+          </div>
+        </div>
+      </div>
+<div class="p-5 border-t border-outline-variant bg-surface-container-low space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-body-md font-medium text-on-surface-variant">Subtotal</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary" id="cart-subtotal">Rp 76.000</span>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-lg font-semibold py-3.5 rounded-full hover:bg-primary-container transition-colors cursor-pointer" onclick="checkoutOrder()" type="button">
+          Pesan Sekarang
+        </button>
+</div>
+</div>
+</div>
+<!-- ==================== TOAST NOTIFICATION ==================== -->
+<div class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-full shadow-lg flex items-center gap-2 text-body-sm font-medium" id="toast">
+<span class="material-symbols-outlined text-inverse-primary text-[18px]">check_circle</span>
+<span id="toast-msg"></span>
+</div>
+<script>
+    // --- DATA ---
+    const HERO_SLIDES = [
+      {
+        badge: "Promo Spesial Hari Ini",
+        title: "Kehangatan Bakmi Istimewa Dapur Hijau",
+        desc: "Nikmati perpaduan bakmi kenyal buatan sendiri, irisan bebek panggang, ayam kampung lembut, dan kuah kaldu rempah Nusantara.",
+        price: "Rp 35rb-an",
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW"
+      },
+      {
+        badge: "Menu Nusantara",
+        title: "Nasi Liwet Sunda Komplit & Autentik",
+        desc: "Nasi gurih dimasak dengan santan dan rempah, disajikan bersama ayam goreng lengkuas, tahu tempe, ikan asin jambal, dan sambal terasi.",
+        price: "Rp 55rb-an",
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrB0TOyUG6Smne_BJRCnRD473Qf2f28yiHem7fdkeKPEh_-zhVNzKGzi3JunjW3fwHXliq10Q93-0KV9o384QXxXFzM5qJQ9I8rK_FtGDS7T1vkaDJmCDyHvwKQhJqiBoe9GgIsowBc24G2p1T5Yq6mZvsuXrXe9l3v7oH2sBivPv2OSg3ewx_dtDjDPpFLF6iW6ynChwsJVX83ufPvVysu2dKuQer4cfaaJpPwfPjjU"
+      },
+      {
+        badge: "Favorit Keluarga",
+        title: "Ayam Bakar Madu Kampung Spesial",
+        desc: "Ayam kampung pilihan dibakar dengan olesan madu hutan dan bumbu kecap manis khas, lengkap dengan lalapan segar.",
+        price: "Rp 48rb-an",
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrAxqotxK1ot1MxBftQbugy7OBCTL5MK4B0cRHN7PBJW412Wz3VCJYqTiKqMVyrT8tJKx9XVuAoSEX8bhepTSWUMaNBTS-VmZ0Wj7n9PRgMiQy0mqtafw_wUlUdmYeeCsU839zQLizxXN8KrCcAiqTvEwoBa9zpAnBgIgoIOst2LfEbuj0FO6CiMc2glCiMgeb90D1gAelrLUQwFzCgZ9fIX12cJp4_HxkvEFGKoySNA"
+      },
+      {
+        badge: "Kuah Hangat",
+        title: "Sop Buntut Sapi Rempah Pilihan",
+        desc: "Buntut sapi empuk dalam kuah kaldu bening kaya rempah pala dan cengkeh, disajikan dengan emping dan jeruk nipis.",
+        price: "Rp 75rb-an",
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrCOWaskv0chLqWUObztG_BAOr34KQAPk5ephb6-bk6rzHsVlX-V-o8Y0bp0Q2sHKWwp6_30V_0qeHjlElTLy6kyd3aVZWMvJaNMXhalYfy6P5QVas8IvFKAm48E3pNYPg3w8N3q7nknIlS5dGHwBBcdpIzqXPApYwoXK71NmO9YfWl1Vv7-QHWTw47hfJb76hnUZHsucKqdJxk5iGWSNdPRPVMGUFoFIp1ecBBFiKC8"
+      },
+      {
+        badge: "Pilihan Hemat",
+        title: "Bakmi Spesial Bebek Panggang",
+        desc: "Kombinasi sempurna bakmi kenyal dengan irisan bebek panggang madu dan ayam kampung suwir.",
+        price: "Rp 45rb-an",
+        img: "https://lh3.googleusercontent.com/aida/ALJJyrAcxRlIsffTwCer-4zKjuIodLhcFAEYmArBBdbztNEYf9Hoi5l2bIpa6DnEg93Kt49xg8Za257wYyIUc1LM_giukpJlQqardU1C8fbU0c6pK4L-UqYNxWxhQKAHRSTx4ZhMcNMk-VrgSVpW-_aRwx1m2D3dCW24lN0yUyqd6wcVYo-RzE164-II_MCUZ2zdCQH7cfa5ZGeGXPM054vSbCLqiN00dJjKagWvl1SIoP36"
+      }
+    ];
+
+    const MENU_ITEMS = [
+      { id: "bakmi-istimewa", name: "Bakmi Istimewa", category: "Bakmi & Mie", price: 48000, isNoodle: true, desc: "Bakmi dengan topping bebek panggang, ayam kampung, dan ayam cincang.", img: "https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW" },
+      { id: "bakmi-spesial", name: "Bakmi Spesial", category: "Bakmi & Mie", price: 45000, isNoodle: true, desc: "Perpaduan bebek panggang madu dan ayam kampung rebus yang lembut.", img: "https://lh3.googleusercontent.com/aida/ALJJyrAcxRlIsffTwCer-4zKjuIodLhcFAEYmArBBdbztNEYf9Hoi5l2bIpa6DnEg93Kt49xg8Za257wYyIUc1LM_giukpJlQqardU1C8fbU0c6pK4L-UqYNxWxhQKAHRSTx4ZhMcNMk-VrgSVpW-_aRwx1m2D3dCW24lN0yUyqd6wcVYo-RzE164-II_MCUZ2zdCQH7cfa5ZGeGXPM054vSbCLqiN00dJjKagWvl1SIoP36" },
+      { id: "bakmi-ayam-campur", name: "Bakmi Ayam Campur", category: "Bakmi & Mie", price: 35000, isNoodle: true, desc: "Bakmi klasik dengan ayam kampung suwir dan ayam cincang gurih.", img: "https://lh3.googleusercontent.com/aida/ALJJyrBswCuu1L074HaM6b24jIlLAAd89qDZuRRrMGbHjHQg-w-Drnx_G1S_jgM839MhrLej7oH-UsiYyKLnfanahTWYIbpYBBz_STI26tfbmVJKyP8gJ2uj1hnlfxL_7tvWHf9QL6exce3Wg6mu_Ou3RoDv5ySk-W9SXJD4GhGT0cPT6ia7sWW6J8UQgtLvktewoQ09LOvvPoA0ICddwXPaH0A_nFOxk6Ch9MwAqCSvqOKx" },
+      { id: "nasi-liwet", name: "Nasi Liwet Sunda Komplit", category: "Nasi & Lauk", price: 55000, isNoodle: false, desc: "Nasi liwet daun pisang dengan ayam goreng, tahu, tempe, dan sambal.", img: "https://lh3.googleusercontent.com/aida/ALJJyrB0TOyUG6Smne_BJRCnRD473Qf2f28yiHem7fdkeKPEh_-zhVNzKGzi3JunjW3fwHXliq10Q93-0KV9o384QXxXFzM5qJQ9I8rK_FtGDS7T1vkaDJmCDyHvwKQhJqiBoe9GgIsowBc24G2p1T5Yq6mZvsuXrXe9l3v7oH2sBivPv2OSg3ewx_dtDjDPpFLF6iW6ynChwsJVX83ufPvVysu2dKuQer4cfaaJpPwfPjjU" },
+      { id: "ayam-bakar-madu", name: "Ayam Bakar Madu Kampung", category: "Nasi & Lauk", price: 48000, isNoodle: false, desc: "Ayam kampung bakar oles madu dengan lalapan segar dan sambal kecap.", img: "https://lh3.googleusercontent.com/aida/ALJJyrAxqotxK1ot1MxBftQbugy7OBCTL5MK4B0cRHN7PBJW412Wz3VCJYqTiKqMVyrT8tJKx9XVuAoSEX8bhepTSWUMaNBTS-VmZ0Wj7n9PRgMiQy0mqtafw_wUlUdmYeeCsU839zQLizxXN8KrCcAiqTvEwoBa9zpAnBgIgoIOst2LfEbuj0FO6CiMc2glCiMgeb90D1gAelrLUQwFzCgZ9fIX12cJp4_HxkvEFGKoySNA" },
+      { id: "sop-buntut", name: "Sop Buntut Sapi Rempah", category: "Nasi & Lauk", price: 75000, isNoodle: false, desc: "Sop buntut empuk kuah rempah Nusantara lengkap dengan emping.", img: "https://lh3.googleusercontent.com/aida/ALJJyrCOWaskv0chLqWUObztG_BAOr34KQAPk5ephb6-bk6rzHsVlX-V-o8Y0bp0Q2sHKWwp6_30V_0qeHjlElTLy6kyd3aVZWMvJaNMXhalYfy6P5QVas8IvFKAm48E3pNYPg3w8N3q7nknIlS5dGHwBBcdpIzqXPApYwoXK71NmO9YfWl1Vv7-QHWTw47hfJb76hnUZHsucKqdJxk5iGWSNdPRPVMGUFoFIp1ecBBFiKC8" },
+      { id: "pangsit-kuah", name: "Pangsit Kuah", category: "Kuah & Ekstra", price: 28000, isNoodle: false, desc: "6 buah pangsit rebus isi ayam udang dalam kuah kaldu bening.", img: "https://lh3.googleusercontent.com/aida/ALJJyrCpRX8H3dOfvngATjtMYyRPKLSjVBjnjtEWNKXA00J3GEtAW8MrcyuGM6kkhWsf6Bvp14cUPrBSg7p2Yv0v_VdLWO4Pa30EMQ857tbtCMlOZIy2LImg_U6-s8kyQLub4cFOftyBeV5O4H7_bQOk9wk4-3xxzAm3gp0bdtIl9k6TcnC1RhGehKKkrIFLupFiujJ3lFhr-zTEdw9-f-C1iau56MLxJeh0PoTgIGCNp_SO" },
+      { id: "es-teh-serai", name: "Es Teh Serai Pandan", category: "Minuman", price: 15000, isNoodle: false, desc: "Teh melati segar dengan aroma serai dan daun pandan alami.", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCz1Y8BUnTjaYyTjwKffkPF5NDeQuLCiEgZvNDGEyN_mXV_r0gHNWdnuFZ1TPjKQGNAbDORTKlwTOtVQ_Uu782acXoe9cBLLCeK1dD9AC1bu-HG7fGhO7Jy73mG9BH-yP4yuMshFMvFUgSr1-IriCpofRlMcBGTBiEtL116X4Q9ns60N82fGCCSxSzG9yQ_ZTqKvgkxMLCzdevNTjGmma5B63NFdAW1nz99DDNtm8M" },
+      { id: "es-jeruk-murni", name: "Es Jeruk Peras Murni", category: "Minuman", price: 18000, isNoodle: false, desc: "Jeruk peras segar tanpa pemanis buatan.", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCz1Y8BUnTjaYyTjwKffkPF5NDeQuLCiEgZvNDGEyN_mXV_r0gHNWdnuFZ1TPjKQGNAbDORTKlwTOtVQ_Uu782acXoe9cBLLCeK1dD9AC1bu-HG7fGhO7Jy73mG9BH-yP4yuMshFMvFUgSr1-IriCpofRlMcBGTBiEtL116X4Q9ns60N82fGCCSxSzG9yQ_ZTqKvgkxMLCzdevNTjGmma5B63NFdAW1nz99DDNtm8M" }
+    ];
+
+    let currentSlide = 0;
+    let currentCategory = "Semua";
+    let cart = [
+      { id: "bakmi-istimewa-Bakmie Halus", name: "Bakmi Istimewa", price: 48000, qty: 1, img: "https://lh3.googleusercontent.com/aida/ALJJyrDdqlAlGnETWo-AO-RNYM5hVfmREzgHzL2wIR16nun_8yDoX-ffpV6LhI3ro1LzAvmnuF5LRCV7GsjIwMI6jHEL0-OkQkk-KJMGyKtYNNp7ooRd4A5At0G30SPc4uH2mDvwkbjRM5O500Dfjjme5wQYJ7k198q1b4cH_klSEMt1xE1N5PwI73ugCyPGi67g2v65ILi3IRdJAtrR1jWzdOodTXuCyYvRM9fiRIraiJVW", note: "Bakmie Halus" },
+      { id: "pangsit-kuah", name: "Pangsit Kuah", price: 28000, qty: 1, img: "https://lh3.googleusercontent.com/aida/ALJJyrCpRX8H3dOfvngATjtMYyRPKLSjVBjnjtEWNKXA00J3GEtAW8MrcyuGM6kkhWsf6Bvp14cUPrBSg7p2Yv0v_VdLWO4Pa30EMQ857tbtCMlOZIy2LImg_U6-s8kyQLub4cFOftyBeV5O4H7_bQOk9wk4-3xxzAm3gp0bdtIl9k6TcnC1RhGehKKkrIFLupFiujJ3lFhr-zTEdw9-f-C1iau56MLxJeh0PoTgIGCNp_SO", note: "" }
+    ];
+
+    // --- FORMATTER ---
+    function formatRp(num) {
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    // --- NAVIGATION ---
+    function switchView(viewName) {
+      document.querySelectorAll(".spa-view").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-link").forEach(link => {
+        if (link.dataset.nav === viewName) {
+          link.classList.add("text-primary", "font-bold", "border-b-2", "border-primary", "pb-1");
+          link.classList.remove("text-on-surface-variant");
+        } else {
+          link.classList.remove("text-primary", "font-bold", "border-b-2", "border-primary", "pb-1");
+          link.classList.add("text-on-surface-variant");
+        }
+      });
+
+      if (viewName === "menu") renderMenuGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    // --- HERO CAROUSEL ---
+    function updateHeroSlide() {
+      const s = HERO_SLIDES[currentSlide];
+      document.getElementById("hero-badge-text").textContent = s.badge;
+      document.getElementById("hero-title").textContent = s.title;
+      document.getElementById("hero-desc").textContent = s.desc;
+      document.getElementById("hero-price").textContent = s.price;
+      document.getElementById("hero-img").src = s.img;
+
+      document.querySelectorAll(".hero-dot").forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.classList.add("w-2.5", "h-2.5", "bg-primary");
+          dot.classList.remove("w-2", "h-2", "bg-outline-variant");
+        } else {
+          dot.classList.remove("w-2.5", "h-2.5", "bg-primary");
+          dot.classList.add("w-2", "h-2", "bg-outline-variant");
+        }
+      });
+    }
+
+    function nextHeroSlide() {
+      currentSlide = (currentSlide + 1) % HERO_SLIDES.length;
+      updateHeroSlide();
+    }
+
+    function prevHeroSlide() {
+      currentSlide = (currentSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      updateHeroSlide();
+    }
+
+    function goToHeroSlide(idx) {
+      currentSlide = idx;
+      updateHeroSlide();
+    }
+
+    // --- MENU LENGKAP ---
+    function setMenuCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add("bg-primary", "text-on-primary");
+          btn.classList.remove("bg-surface-container-low", "text-on-surface-variant");
+        } else {
+          btn.classList.remove("bg-primary", "text-on-primary");
+          btn.classList.add("bg-surface-container-low", "text-on-surface-variant");
+        }
+      });
+      renderMenuGrid();
+    }
+
+    function renderMenuGrid() {
+      const q = (document.getElementById("menu-search")?.value || "").toLowerCase();
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = currentCategory === "Semua" || item.category === currentCategory;
+        const matchSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("menu-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-on-surface-variant">Menu tidak ditemukan. Coba kata kunci lain.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover"/>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-label-sm font-semibold text-secondary">${item.category}</span>
+              <h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mt-0.5">${item.name}</h3>
+              <p class="text-body-sm text-on-surface-variant mt-1">${item.desc}</p>
+            </div>
+            <div class="space-y-3">
+              ${item.isNoodle ? `
+                <select id="noodle-${item.id}" class="w-full text-body-sm rounded-lg border-outline-variant focus:border-primary focus:ring-primary">
+                  <option value="Bakmie Halus|0">Bakmie Halus</option>
+                  <option value="Bakmie Karet|2000">Bakmie Karet (+Rp 2.000)</option>
+                  <option value="Bihun|0">Bihun</option>
+                  <option value="Kwetiau|0">Kwetiau</option>
+                </select>
+              ` : ""}
+              <div class="flex items-center justify-between">
+                <span class="font-headline-sm font-bold text-primary">${formatRp(item.price)}</span>
+                <button onclick="addMenuItemToCart('${item.id}')" type="button" class="inline-flex items-center gap-1 bg-primary text-on-primary text-label-md font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">add</span>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addMenuItemToCart(itemId) {
+      const item = MENU_ITEMS.find(m => m.id === itemId);
+      if (!item) return;
+      let note = "";
+      let extra = 0;
+      if (item.isNoodle) {
+        const sel = document.getElementById("noodle-" + item.id);
+        if (sel) {
+          const [nType, nExtra] = sel.value.split("|");
+          note = nType;
+          extra = parseInt(nExtra, 10) || 0;
+        }
+      }
+      addToCart(item.id + (note ? "-" + note : ""), item.name, item.price + extra, item.img, note);
+    }
+
+    // --- CART ---
+    function addToCart(id, name, price, img, note = "") {
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1, img, note });
+      }
+      updateCartUI();
+      showToast(`${name} ditambahkan ke keranjang!`);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cart-badge").textContent = totalQty;
+      document.getElementById("cart-subtotal").textContent = formatRp(subtotal);
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 text-on-surface-variant">Keranjang Anda masih kosong.</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-3 items-center bg-surface-container-low p-3 rounded-xl">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover"/>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-on-surface truncate">${item.name}</h4>
+            ${item.note ? `<p class="text-label-sm text-on-surface-variant">${item.note}</p>` : ""}
+            <p class="text-label-md font-bold text-primary mt-0.5">${formatRp(item.price)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateCartQty('${item.id}', -1)" type="button" class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-xs cursor-pointer">-</button>
+            <span class="text-label-md font-bold w-4 text-center">${item.qty}</span>
+            <button onclick="updateCartQty('${item.id}', 1)" type="button" class="w-7 h-7 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-xs cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        updateCartUI();
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast("Keranjang masih kosong!");
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      toggleCartDrawer(false);
+      showToast("Pesanan Anda berhasil dikirim! Terima kasih telah memesan di Dapur Hijau.");
+    }
+
+    // --- MODALS & FORMS ---
+    function openLokasiModal() {
+      document.getElementById("lokasi-modal").classList.remove("hidden");
+    }
+
+    function closeLokasiModal() {
+      document.getElementById("lokasi-modal").classList.add("hidden");
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById("res-name").value;
+      const date = document.getElementById("res-date").value;
+      const time = document.getElementById("res-time").value;
+      const guests = document.getElementById("res-guests").value;
+      const branch = document.getElementById("res-branch").value;
+
+      const box = document.getElementById("res-success");
+      document.getElementById("res-success-text").textContent = `Terima kasih, ${name}! Meja untuk ${guests} orang di ${branch} pada ${date} pukul ${time} telah dikonfirmasi.`;
+      box.classList.remove("hidden");
+      showToast("Reservasi meja berhasil dikonfirmasi!");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    // Init
+    updateCartUI();
+  </script>
+
+
+</body></html>
