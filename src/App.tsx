@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Bike } from 'lucide-react';
 import {
   BRANCHES,
   INITIAL_CART,
   MENU_ITEMS,
+  PROMO_OFFERS,
   type CartItem,
   type MenuItem,
   type PromoOffer,
@@ -248,6 +250,17 @@ export default function App() {
         onClose={() => setIsLocationsOpen(false)}
         onReserveBranch={handleReserveBranch}
       />
+
+      {activeView === 'beranda' && !isCartOpen && !isLocationsOpen && (
+        <button
+          type="button"
+          onClick={() => handleAddPromoToCart(PROMO_OFFERS[0])}
+          className="glow-btn fixed right-4 sm:right-6 bottom-5 sm:bottom-6 z-40 inline-flex items-center gap-2 bg-primary text-on-primary text-sm font-semibold px-4 sm:px-5 py-3 rounded-full shadow-xl whitespace-nowrap max-w-[calc(100vw-2rem)] cursor-pointer"
+        >
+          <Bike className="w-4 h-4 shrink-0" />
+          <span>Pesan Sekarang</span>
+        </button>
+      )}
 
       <Toast message={toastMessage} />
     </div>

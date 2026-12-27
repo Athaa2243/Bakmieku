@@ -62,7 +62,7 @@ export function CartDrawer({
       aria-label="Keranjang Pesanan"
     >
       <aside
-        className="bg-surface-container-lowest w-full max-w-md h-full flex flex-col shadow-2xl animate-drawer-in"
+        className="bg-surface-container-lowest w-full max-w-md h-[100dvh] max-h-screen flex flex-col shadow-2xl animate-drawer-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

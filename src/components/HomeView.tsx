@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  Bike,
   ChevronLeft,
   ChevronRight,
   Flame,
@@ -465,16 +464,6 @@ export function HomeView({
           </div>
         </div>
       </section>
-
-      {/* Floating Quick Order CTA */}
-      <button
-        type="button"
-        onClick={() => onAddPromoToCart(PROMO_OFFERS[0])}
-        className="glow-btn hidden sm:inline-flex fixed right-6 bottom-6 z-40 items-center gap-2 bg-primary text-on-primary text-sm font-semibold px-5 py-3 rounded-full shadow-xl cursor-pointer"
-      >
-        <Bike className="w-4 h-4" />
-        <span>Pesan Sekarang</span>
-      </button>
     </div>
   );
 }

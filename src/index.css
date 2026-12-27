@@ -116,92 +116,100 @@
     inset 0 2px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* ==================== GLOWTIDE RADIAL GLOW BUTTON ==================== */
-.glow-btn {
-  --gb-hover-fg: #141e16;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition: color 380ms var(--glow-ease), transform 220ms var(--glow-ease);
-}
-
-.glow-btn::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -65% -30%;
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(254, 185, 101, 0.85) 56%,
-    transparent 100%
-  );
-  transform: translateX(-105%) scale(0.5);
-  transition: transform 680ms var(--glow-ease);
-}
-
-.glow-btn-mint::before {
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(189, 239, 191, 0.9) 56%,
-    transparent 100%
-  );
-}
-
-@media (hover: hover) {
-  .glow-btn:hover {
-    color: var(--gb-hover-fg);
+@layer components {
+  /* ==================== GLOWTIDE RADIAL GLOW BUTTON ==================== */
+  .glow-btn {
+    --gb-hover-fg: #141e16;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color 380ms var(--glow-ease), transform 220ms var(--glow-ease);
   }
-  .glow-btn:hover::before {
-    transform: translateX(0) scale(1.25);
+
+  .glow-btn::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -65% -30%;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(254, 185, 101, 0.85) 56%,
+      transparent 100%
+    );
+    transform: translateX(-105%) scale(0.5);
+    transition: transform 680ms var(--glow-ease);
   }
-}
 
-/* ==================== GLOWTIDE GLOWING UNDERLINE LINK ==================== */
-.glow-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding-bottom: 3px;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-}
-
-.glow-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #865301, #feb965 55%, #ffffff);
-  box-shadow: 0 0 10px 1.5px rgba(254, 185, 101, 0.82);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 500ms var(--glow-ease);
-}
-
-@media (hover: hover) {
-  .glow-link:hover::after {
-    transform: scaleX(1);
+  .glow-btn-mint::before {
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(189, 239, 191, 0.9) 56%,
+      transparent 100%
+    );
   }
-}
 
-/* ==================== GLOWTIDE RIPPLE ICON BUTTON ==================== */
-.glow-ibtn {
-  position: relative;
-}
+  @media (hover: hover) {
+    .glow-btn:hover {
+      color: var(--gb-hover-fg);
+    }
+    .glow-btn:hover::before {
+      transform: translateX(0) scale(1.25);
+    }
+  }
 
-.glow-ibtn::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  border: 1.5px solid #feb965;
-  opacity: 0;
-  pointer-events: none;
+  /* ==================== GLOWTIDE GLOWING UNDERLINE LINK ==================== */
+  .glow-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-bottom: 3px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  }
+
+  .glow-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #865301, #feb965 55%, #ffffff);
+    box-shadow: 0 0 10px 1.5px rgba(254, 185, 101, 0.82);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 500ms var(--glow-ease);
+  }
+
+  @media (hover: hover) {
+    .glow-link:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ==================== GLOWTIDE RIPPLE ICON BUTTON ==================== */
+  .glow-ibtn {
+    position: relative;
+  }
+
+  .glow-ibtn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 1.5px solid #feb965;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .glow-ibtn:hover::after {
+      animation: glowRipple 950ms ease-out infinite;
+    }
+  }
 }
 
 @keyframes glowRipple {
@@ -212,12 +220,6 @@
   to {
     opacity: 0;
     transform: scale(1.65);
-  }
-}
-
-@media (hover: hover) {
-  .glow-ibtn:hover::after {
-    animation: glowRipple 950ms ease-out infinite;
   }
 }
 
