@@ -223,7 +223,7 @@ export function CartDrawer({
                 type="button"
                 disabled={items.length === 0}
                 onClick={handleCheckout}
-                className="w-full bg-primary text-on-primary text-sm sm:text-base font-semibold py-3.5 rounded-full hover:bg-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="glow-btn w-full bg-primary text-on-primary text-sm sm:text-base font-semibold py-3.5 rounded-full disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 Pesan Sekarang
               </button>

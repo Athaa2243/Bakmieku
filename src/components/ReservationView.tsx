@@ -178,7 +178,7 @@ export function ReservationView({
 
           <button
             type="submit"
-            className="w-full bg-primary text-on-primary text-sm sm:text-base font-semibold py-3.5 rounded-full hover:bg-primary-container transition-colors cursor-pointer"
+            className="glow-btn w-full bg-primary text-on-primary text-sm sm:text-base font-semibold py-3.5 rounded-full cursor-pointer"
           >
             Konfirmasi Reservasi
           </button>

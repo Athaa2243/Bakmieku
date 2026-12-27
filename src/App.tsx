@@ -19,6 +19,7 @@ import { LocationModal } from './components/LocationModal';
 import { MenuView } from './components/MenuView';
 import { ReservationView } from './components/ReservationView';
 import { Toast } from './components/Toast';
+import { scrollPageToTop, useLenisScroll } from './hooks/useGlowtideScroll';
 
 const CART_STORAGE_KEY = 'dapur_hijau_cart_v1';
 const RESERVATIONS_STORAGE_KEY = 'dapur_hijau_reservations_v1';
@@ -35,6 +36,8 @@ function loadFromStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
+  useLenisScroll();
+
   const [activeView, setActiveView] = useState<ViewKey>('beranda');
   const [cart, setCart] = useState<CartItem[]>(() =>
     loadFromStorage<CartItem[]>(CART_STORAGE_KEY, INITIAL_CART)
@@ -85,7 +88,7 @@ export default function App() {
 
   const handleSelectView = useCallback((view: ViewKey) => {
     setActiveView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollPageToTop(true);
   }, []);
 
   const addCartEntry = useCallback(

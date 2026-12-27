@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ShoppingBag, X } from 'lucide-react';
 import { GALLERY_ITEMS, type GalleryItem } from '../data/menu';
+import { useGlowtideAnimations } from '../hooks/useGlowtideScroll';
 import { DishImage } from './DishImage';
 
 interface GalleryViewProps {
@@ -10,6 +11,9 @@ interface GalleryViewProps {
 export function GalleryView({ onOrderDish }: GalleryViewProps) {
   const [filter, setFilter] = useState<'Semua' | 'Hidangan' | 'Minuman'>('Semua');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGlowtideAnimations(sectionRef, [filter]);
 
   const visibleItems: GalleryItem[] =
     filter === 'Semua'
@@ -36,7 +40,10 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
   const activeItem = lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
 
   return (
-    <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 md:py-14 animate-view-in">
+    <section
+      ref={sectionRef}
+      className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 md:py-14 animate-view-in overflow-hidden"
+    >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <span className="text-xs font-semibold text-secondary">Momen &amp; Hidangan</span>
@@ -61,8 +68,8 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
               }}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 filter === cat
-                  ? 'bg-primary text-on-primary shadow-xs'
-                  : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-primary'
+                  ? 'bg-primary text-on-primary shadow-sm'
+                  : 'bg-surface-container-low text-on-surface-variant glow-btn'
               }`}
             >
               {cat}
@@ -71,11 +78,16 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Glowtide Rounded-Blob Morph Reveal Gallery */}
+      <div
+        key={filter}
+        data-elastic
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
         {visibleItems.map((item, idx) => (
           <figure
             key={item.id}
-            className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all bg-surface-container-lowest border border-outline-variant/30 group"
+            className="rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 bg-surface-container-lowest border border-outline-variant/30 group"
           >
             <button
               type="button"
@@ -83,7 +95,10 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
               className="w-full text-left cursor-pointer block"
               aria-label={`Lihat foto ${item.title}`}
             >
-              <div className="w-full aspect-[4/3] overflow-hidden bg-surface-container">
+              <div
+                data-blob-reveal
+                className="w-full aspect-[4/3] overflow-hidden bg-surface-container"
+              >
                 <DishImage
                   src={item.img}
                   alt={item.title}
@@ -114,7 +129,7 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
           aria-label={activeItem.title}
         >
           <div
-            className="bg-surface-container-lowest rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal-pop"
+            className="bg-surface-container-lowest rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal-pop"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-[4/3] bg-surface-container">
@@ -127,7 +142,7 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
                 type="button"
                 aria-label="Tutup pratinjau"
                 onClick={() => setLightboxIndex(null)}
-                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-surface-container-lowest/90 text-on-surface hover:bg-surface-container-lowest flex items-center justify-center shadow cursor-pointer"
+                className="glow-ibtn absolute top-3 right-3 w-10 h-10 rounded-full bg-surface-container-lowest/90 text-on-surface hover:bg-surface-container-lowest flex items-center justify-center shadow cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -141,7 +156,7 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
                         (lightboxIndex - 1 + visibleItems.length) % visibleItems.length
                       )
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 text-primary hover:bg-surface-container-lowest flex items-center justify-center shadow cursor-pointer"
+                    className="glow-ibtn absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 text-primary hover:bg-surface-container-lowest flex items-center justify-center shadow cursor-pointer"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -149,7 +164,7 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
                     type="button"
                     aria-label="Foto berikutnya"
                     onClick={() => setLightboxIndex((lightboxIndex + 1) % visibleItems.length)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 text-primary hover:bg-surface-container-lowest flex items-center justify-center shadow cursor-pointer"
+                    className="glow-ibtn absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 text-primary hover:bg-surface-container-lowest flex items-center justify-center shadow cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -170,7 +185,7 @@ export function GalleryView({ onOrderDish }: GalleryViewProps) {
                   onOrderDish(activeItem.menuId);
                   setLightboxIndex(null);
                 }}
-                className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-primary-container transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="glow-btn inline-flex items-center justify-center gap-2 bg-primary text-on-primary text-sm font-semibold px-5 py-2.5 rounded-full whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Pesan Hidangan</span>

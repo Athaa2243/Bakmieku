@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Plus, Search, X } from 'lucide-react';
 import {
   formatRp,
@@ -8,6 +8,7 @@ import {
   type MenuCategory,
   type MenuItem,
 } from '../data/menu';
+import { useGlowtideAnimations } from '../hooks/useGlowtideScroll';
 import { DishImage } from './DishImage';
 
 interface MenuViewProps {
@@ -18,6 +19,9 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
   const [selectedCategory, setSelectedCategory] = useState<MenuCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [noodleChoices, setNoodleChoices] = useState<Record<string, string>>({});
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGlowtideAnimations(sectionRef, [selectedCategory]);
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -43,7 +47,10 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 md:py-14 animate-view-in">
+    <section
+      ref={sectionRef}
+      className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 md:py-14 animate-view-in"
+    >
       <div className="mb-8">
         <span className="text-xs font-semibold text-secondary">Daftar Menu</span>
         <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-on-surface mt-1 tracking-tight text-balance">
@@ -90,8 +97,8 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-primary text-on-primary shadow-xs'
-                    : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-primary'
+                    ? 'bg-primary text-on-primary shadow-sm'
+                    : 'bg-surface-container-low text-on-surface-variant glow-btn'
                 }`}
               >
                 {category}
@@ -101,9 +108,9 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
         </div>
       </div>
 
-      {/* Menu Grid */}
+      {/* Menu Grid with Glowtide Converging Flare + Rounded Blob Photo Reveals */}
       {filteredItems.length === 0 ? (
-        <div className="bg-surface-container-lowest border border-outline-variant/40 rounded-2xl py-16 px-6 text-center space-y-3">
+        <div className="bg-surface-container-lowest border border-outline-variant/40 rounded-3xl py-16 px-6 text-center space-y-3">
           <p className="font-display text-xl font-semibold text-on-surface">
             Menu tidak ditemukan
           </p>
@@ -113,13 +120,17 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-2 inline-flex items-center px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition-colors cursor-pointer"
+            className="glow-btn mt-2 inline-flex items-center px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-semibold cursor-pointer"
           >
             Reset Filter
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          key={selectedCategory}
+          data-elastic
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {filteredItems.map((item) => {
             const selectedNoodle = item.isNoodle ? getSelectedNoodle(item.id) : undefined;
             const displayPrice = item.price + (selectedNoodle?.extra ?? 0);
@@ -127,13 +138,16 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
             return (
               <article
                 key={item.id}
-                className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-200 flex flex-col border border-outline-variant/30"
+                className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col border border-outline-variant/30 group"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+                <div
+                  data-blob-reveal
+                  className="aspect-[4/3] w-full overflow-hidden bg-surface-container"
+                >
                   <DishImage
                     src={item.img}
                     alt={item.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -150,10 +164,7 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
                   <div className="space-y-3 pt-1">
                     {item.isNoodle && selectedNoodle && (
                       <div>
-                        <label
-                          htmlFor={`noodle-${item.id}`}
-                          className="sr-only"
-                        >
+                        <label htmlFor={`noodle-${item.id}`} className="sr-only">
                           Pilih jenis mie untuk {item.name}
                         </label>
                         <select
@@ -162,7 +173,7 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
                           onChange={(e) =>
                             setNoodleChoices((prev) => ({ ...prev, [item.id]: e.target.value }))
                           }
-                          className="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+                          className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
                         >
                           {NOODLE_OPTIONS.map((opt) => (
                             <option key={opt.label} value={opt.label}>
@@ -184,7 +195,7 @@ export function MenuView({ onAddMenuItem }: MenuViewProps) {
                         onClick={() =>
                           onAddMenuItem(item, selectedNoodle?.label, selectedNoodle?.extra)
                         }
-                        className="inline-flex items-center gap-1.5 bg-primary text-on-primary text-sm font-semibold px-4 py-2 rounded-full hover:bg-primary-container transition-colors cursor-pointer whitespace-nowrap"
+                        className="glow-btn inline-flex items-center gap-1.5 bg-primary text-on-primary text-sm font-semibold px-4 py-2 rounded-full cursor-pointer whitespace-nowrap"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Tambah</span>

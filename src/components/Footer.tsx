@@ -1,5 +1,7 @@
 import { BadgeCheck, Camera, Globe, Leaf, MessageCircle } from 'lucide-react';
+import { useRef } from 'react';
 import type { ViewKey } from '../data/menu';
+import { useGlowtideAnimations } from '../hooks/useGlowtideScroll';
 
 interface FooterProps {
   onSelectView: (view: ViewKey) => void;
@@ -7,9 +9,15 @@ interface FooterProps {
 }
 
 export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
+  const footerRef = useRef<HTMLElement>(null);
+  useGlowtideAnimations(footerRef, []);
+
   return (
-    <footer className="w-full bg-surface-container-high border-t border-outline-variant/40 mt-auto">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row justify-between items-start gap-10">
+    <footer
+      ref={footerRef}
+      className="w-full bg-surface-container-high border-t border-outline-variant/40 mt-auto overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-12 pb-8 flex flex-col md:flex-row justify-between items-start gap-10">
         {/* Brand & Halal */}
         <div className="space-y-3.5 max-w-xs">
           <a
@@ -18,9 +26,9 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
               e.preventDefault();
               onSelectView('beranda');
             }}
-            className="inline-flex items-center gap-2"
+            className="inline-flex items-center gap-2 group"
           >
-            <span className="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
               <Leaf className="w-4 h-4" />
             </span>
             <span className="font-display text-xl font-bold text-primary tracking-tight">
@@ -41,14 +49,14 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
           <button
             type="button"
             onClick={onOpenLocations}
-            className="text-left text-on-surface-variant hover:text-primary transition-colors cursor-pointer whitespace-nowrap"
+            className="text-left text-on-surface-variant hover:text-primary transition-colors cursor-pointer whitespace-nowrap glow-link"
           >
             Jam Operasional
           </button>
           <button
             type="button"
             onClick={onOpenLocations}
-            className="text-left text-on-surface-variant hover:text-primary transition-colors cursor-pointer whitespace-nowrap"
+            className="text-left text-on-surface-variant hover:text-primary transition-colors cursor-pointer whitespace-nowrap glow-link"
           >
             Lokasi &amp; Kontak
           </button>
@@ -58,7 +66,7 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
               e.preventDefault();
               onSelectView('tentang');
             }}
-            className="text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap"
+            className="text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap glow-link"
           >
             Tentang Kami
           </a>
@@ -68,7 +76,7 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
               e.preventDefault();
               onSelectView('reservasi');
             }}
-            className="text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap"
+            className="text-on-surface-variant hover:text-primary transition-colors whitespace-nowrap glow-link"
           >
             Reservasi
           </a>
@@ -82,7 +90,7 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
               type="button"
               aria-label="Galeri Instagram Dapur Hijau"
               onClick={() => onSelectView('galeri')}
-              className="w-10 h-10 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors shadow-xs cursor-pointer"
+              className="glow-ibtn w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xs cursor-pointer"
             >
               <Camera className="w-4 h-4" />
             </button>
@@ -90,7 +98,7 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
               type="button"
               aria-label="Lihat Menu & Tentang Dapur Hijau"
               onClick={() => onSelectView('tentang')}
-              className="w-10 h-10 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors shadow-xs cursor-pointer"
+              className="glow-ibtn w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xs cursor-pointer"
             >
               <Globe className="w-4 h-4" />
             </button>
@@ -98,7 +106,7 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
               type="button"
               aria-label="Kontak cabang Dapur Hijau"
               onClick={onOpenLocations}
-              className="w-10 h-10 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors shadow-xs cursor-pointer"
+              className="glow-ibtn w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-xs cursor-pointer"
             >
               <MessageCircle className="w-4 h-4" />
             </button>
@@ -106,8 +114,15 @@ export function Footer({ onSelectView, onOpenLocations }: FooterProps) {
         </div>
       </div>
 
-      <div className="bg-surface-container-highest py-4 text-center px-5">
-        <p className="text-xs sm:text-sm text-on-surface-variant">
+      {/* Glowtide Rising Footer Brand Mark */}
+      <div className="overflow-hidden border-t border-outline-variant/40 bg-primary text-primary-fixed pt-4 pb-2 px-5 text-center">
+        <div
+          data-ft-mark
+          className="font-display font-bold tracking-tight text-4xl sm:text-6xl md:text-7xl leading-none select-none"
+        >
+          Dapur Hijau
+        </div>
+        <p className="text-xs text-primary-fixed/80 mt-3 pb-2">
           © 2026 Dapur Hijau. Hak cipta dilindungi.
         </p>
       </div>

@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  Bike,
   ChevronLeft,
   ChevronRight,
   Flame,
   Play,
   Smartphone,
   Tag,
-  Bike,
 } from 'lucide-react';
 import {
   formatRp,
@@ -18,6 +18,7 @@ import {
   type PromoOffer,
   type ViewKey,
 } from '../data/menu';
+import { useGlowtideAnimations } from '../hooks/useGlowtideScroll';
 import { DishImage } from './DishImage';
 
 interface HomeViewProps {
@@ -43,6 +44,9 @@ export function HomeView({
 }: HomeViewProps) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGlowtideAnimations(containerRef, []);
 
   const recommendedItems = MENU_ITEMS.filter((item) => item.isRecommended);
   const activeSlide = HERO_SLIDES[slideIndex];
@@ -64,16 +68,43 @@ export function HomeView({
   };
 
   return (
-    <div className="animate-view-in">
-      {/* 1. Hero Carousel Banner */}
+    <div ref={containerRef} className="animate-view-in -mt-[76px] md:-mt-[84px]">
+      {/* 1. Hero Luminous Glass Stage with Floating Ambient Orbs */}
       <section
-        className="relative w-full bg-primary-container overflow-hidden"
+        data-glow-hero
+        className="glow-glass-green relative w-full overflow-hidden pt-24 md:pt-28"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         aria-roledescription="carousel"
         aria-label="Sorotan Menu Utama"
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        {/* Glowtide floating ambient light orbs */}
+        <i
+          aria-hidden="true"
+          className="glow-orb -top-16 -left-16 w-64 h-64 sm:w-80 sm:h-80"
+          style={{
+            background: 'radial-gradient(circle, rgba(189,239,191,0.5) 0%, transparent 70%)',
+          }}
+        />
+        <i
+          aria-hidden="true"
+          className="glow-orb top-10 -right-20 w-72 h-72 sm:w-96 sm:h-96"
+          style={{
+            background: 'radial-gradient(circle, rgba(254,185,101,0.45) 0%, transparent 70%)',
+          }}
+        />
+        <i
+          aria-hidden="true"
+          className="glow-orb bottom-6 left-1/3 w-48 h-48"
+          style={{
+            background: 'radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%)',
+          }}
+        />
+
+        <div
+          data-glow-plate
+          className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pb-12 md:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10"
+        >
           {/* Left Copy */}
           <div className="lg:col-span-6 text-on-primary flex flex-col justify-center space-y-5">
             <div className="inline-flex items-center gap-2 text-primary-fixed text-sm font-medium">
@@ -81,7 +112,7 @@ export function HomeView({
               <span>{activeSlide.badge}</span>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3rem] font-semibold leading-[1.15] tracking-[-0.02em] text-on-primary text-balance">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.05rem] font-semibold leading-[1.13] tracking-[-0.02em] text-on-primary text-balance">
               {activeSlide.title}
             </h1>
 
@@ -90,7 +121,7 @@ export function HomeView({
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <div className="bg-secondary-container text-on-secondary-fixed px-5 py-2.5 rounded-xl shadow-xs">
+              <div className="glow-glass-amber text-on-secondary-fixed px-5 py-2.5 rounded-2xl">
                 <span className="block text-xs font-medium opacity-80">Mulai Dari</span>
                 <span className="font-display text-xl sm:text-2xl font-bold tabular-nums">
                   {activeSlide.price}
@@ -100,17 +131,17 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onSelectView('menu')}
-                className="inline-flex items-center gap-2 bg-surface-container-lowest text-primary text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full shadow-xs hover:bg-primary-fixed transition-colors cursor-pointer whitespace-nowrap"
+                className="glow-btn group inline-flex items-center gap-2 bg-surface-container-lowest text-primary text-sm sm:text-base font-semibold px-6 py-3.5 rounded-full shadow-md cursor-pointer whitespace-nowrap"
               >
                 <span>Lihat Menu</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
             </div>
           </div>
 
           {/* Right Dish Photo */}
-          <div className="lg:col-span-6 relative flex items-center">
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-primary">
+          <div className="lg:col-span-6 relative">
+            <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-primary border border-white/25">
               <DishImage
                 key={activeSlide.id}
                 src={activeSlide.img}
@@ -122,7 +153,7 @@ export function HomeView({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Slide Sebelumnya"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-lowest text-primary flex items-center justify-center shadow transition-colors cursor-pointer"
+                className="glow-ibtn absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-lowest text-primary flex items-center justify-center shadow cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -131,7 +162,7 @@ export function HomeView({
                 type="button"
                 onClick={handleNext}
                 aria-label="Slide Berikutnya"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-lowest text-primary flex items-center justify-center shadow transition-colors cursor-pointer"
+                className="glow-ibtn absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-lowest text-primary flex items-center justify-center shadow cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -142,7 +173,7 @@ export function HomeView({
         {/* Indicator Dots Strip */}
         <div
           aria-label="Indikator Carousel"
-          className="bg-surface py-4 flex justify-center items-center gap-2"
+          className="relative z-10 bg-surface py-4 flex justify-center items-center gap-2 rounded-t-[28px]"
         >
           {HERO_SLIDES.map((slide, idx) => {
             const active = idx === slideIndex;
@@ -155,7 +186,7 @@ export function HomeView({
                 onClick={() => setSlideIndex(idx)}
                 className={`rounded-full transition-all cursor-pointer ${
                   active
-                    ? 'w-6 h-2.5 bg-primary'
+                    ? 'w-7 h-2.5 bg-primary shadow-[0_0_10px_rgba(254,185,101,0.75)]'
                     : 'w-2.5 h-2.5 bg-outline-variant hover:bg-primary/60'
                 }`}
               />
@@ -164,23 +195,26 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 2. Penawaran Terbaik */}
+      {/* 2. Penawaran Terbaik (Glowtide Converging Cards + Luminous Flare Pulse) */}
       <section className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="flex items-end justify-between gap-4 mb-7">
+        <div data-reveal className="flex items-end justify-between gap-4 mb-8">
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-on-surface tracking-tight">
             Penawaran Terbaik
           </h2>
           <button
             type="button"
             onClick={() => onSelectView('menu')}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-container transition-colors whitespace-nowrap cursor-pointer"
+            className="glow-link text-sm font-semibold text-primary whitespace-nowrap cursor-pointer"
           >
             <span>Lihat Semua Promo</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          data-converge
+          className="glow-converge-grid grid grid-cols-1 md:grid-cols-3 gap-6"
+        >
           {PROMO_OFFERS.map((promo) => (
             <article
               key={promo.id}
@@ -194,7 +228,7 @@ export function HomeView({
               tabIndex={0}
               role="button"
               aria-label={`Tambah ${promo.title} ke keranjang seharga ${formatRp(promo.price)}`}
-              className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col cursor-pointer group border border-outline-variant/30 text-left"
+              className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer group border border-outline-variant/30 text-left"
             >
               <div className="aspect-[16/10] w-full overflow-hidden bg-surface-container">
                 <DishImage
@@ -230,27 +264,27 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 3. Rekomendasi */}
+      {/* 3. Rekomendasi (Glowtide Elastic Bubble Pop-In Cards) */}
       <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pb-14 md:pb-18">
-        <div className="flex items-end justify-between gap-4 mb-7">
+        <div data-reveal className="flex items-end justify-between gap-4 mb-8">
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-on-surface tracking-tight">
             Rekomendasi
           </h2>
           <button
             type="button"
             onClick={() => onSelectView('menu')}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary-container transition-colors whitespace-nowrap cursor-pointer"
+            className="glow-link text-sm font-semibold text-primary whitespace-nowrap cursor-pointer"
           >
             <span>Lihat Semua Menu</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div data-elastic className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {recommendedItems.map((item) => (
             <article
               key={item.id}
-              className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col border border-outline-variant/30 group"
+              className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col border border-outline-variant/30 group"
             >
               <button
                 type="button"
@@ -275,7 +309,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onQuickAddMenu(item.id)}
-                  className="mt-1 w-full py-2 px-3 rounded-lg bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  className="glow-btn mt-1 w-full py-2 px-3 rounded-full bg-surface-container-low text-primary text-xs sm:text-sm font-semibold cursor-pointer"
                 >
                   Tambah ke Keranjang
                 </button>
@@ -285,29 +319,43 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 4. Banner Sorotan Acara Spesial */}
-      <section className="w-full bg-secondary-container py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* 4. Banner Sorotan Acara Spesial (Glowtide Concentric SVG Ripple Rings + Top-Right Iris Wipe) */}
+      <section
+        data-ripple-slab
+        className="glow-glass-amber relative w-full py-14 md:py-20 overflow-hidden"
+      >
+        {/* Concentric SVG Ripple Rings */}
+        <svg
+          data-ripple-svg
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full text-primary/35 pointer-events-none"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Photo Collage */}
           <div className="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
-            <div className="bg-surface-container-lowest p-2.5 rounded-xl shadow-md -rotate-2">
-              <DishImage
-                src={IMAGES.nasiLiwet}
-                alt="Hidangan keluarga Nasi Liwet Dapur Hijau"
-                className="w-full aspect-[4/3] object-cover rounded-lg"
-              />
+            <div className="bg-surface-container-lowest p-2.5 rounded-2xl shadow-lg -rotate-2">
+              <div data-ripple-media className="rounded-xl overflow-hidden">
+                <DishImage
+                  src={IMAGES.nasiLiwet}
+                  alt="Hidangan keluarga Nasi Liwet Dapur Hijau"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </div>
             </div>
-            <div className="bg-surface-container-lowest p-2.5 rounded-xl shadow-md rotate-2 mt-4">
-              <DishImage
-                src={IMAGES.ayamBakarMadu}
-                alt="Ayam Bakar Madu untuk perayaan spesial"
-                className="w-full aspect-[4/3] object-cover rounded-lg"
-              />
+            <div className="bg-surface-container-lowest p-2.5 rounded-2xl shadow-lg rotate-2 mt-4">
+              <div data-blob-reveal className="rounded-xl overflow-hidden">
+                <DishImage
+                  src={IMAGES.ayamBakarMadu}
+                  alt="Ayam Bakar Madu untuk perayaan spesial"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </div>
             </div>
           </div>
 
           {/* Right Copy */}
-          <div className="lg:col-span-5 space-y-5 text-on-secondary-fixed">
+          <div data-reveal className="lg:col-span-5 space-y-5 text-on-secondary-fixed">
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-on-secondary-fixed leading-tight text-balance">
               Rayakan Momen Spesial Bersama Dapur Hijau
             </h2>
@@ -318,20 +366,20 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onSelectView('reservasi')}
-                className="inline-flex items-center gap-2 bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-full shadow-xs hover:bg-primary-container transition-colors cursor-pointer"
+                className="glow-btn glow-btn-mint group inline-flex items-center gap-2 bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-full shadow-sm cursor-pointer"
               >
                 <span>Informasi Lebih Lanjut</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Bagian Aplikasi Mobile */}
-      <section className="w-full bg-surface-container-low py-12 md:py-16">
+      {/* 5. Bagian Aplikasi Mobile (Blob Portrait Morph Reveal + Glow Buttons) */}
+      <section className="w-full bg-surface-container-low py-12 md:py-16 overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="md:col-span-6 space-y-5">
+          <div data-reveal className="md:col-span-6 space-y-5">
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-on-surface leading-tight text-balance">
               Lebih dekat dengan Dapur Hijau dengan aplikasi terkini
             </h2>
@@ -342,7 +390,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onNotify('Aplikasi Dapur Hijau segera hadir di Google Play!')}
-                className="inline-flex items-center gap-2.5 bg-on-surface text-surface-container-lowest px-5 py-2.5 rounded-xl hover:bg-primary transition-colors cursor-pointer"
+                className="glow-btn inline-flex items-center gap-2.5 bg-on-surface text-surface-container-lowest px-5 py-2.5 rounded-2xl cursor-pointer"
               >
                 <Play className="w-5 h-5 fill-current" />
                 <div className="text-left leading-tight">
@@ -353,7 +401,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onNotify('Aplikasi Dapur Hijau segera hadir di App Store!')}
-                className="inline-flex items-center gap-2.5 bg-on-surface text-surface-container-lowest px-5 py-2.5 rounded-xl hover:bg-primary transition-colors cursor-pointer"
+                className="glow-btn inline-flex items-center gap-2.5 bg-on-surface text-surface-container-lowest px-5 py-2.5 rounded-2xl cursor-pointer"
               >
                 <Smartphone className="w-5 h-5" />
                 <div className="text-left leading-tight">
@@ -365,48 +413,56 @@ export function HomeView({
           </div>
 
           <div className="md:col-span-6 flex justify-center">
-            <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-md bg-surface-container-lowest p-3 border border-outline-variant/30">
-              <DishImage
-                src={IMAGES.esTehSerai}
-                alt="Minuman segar Dapur Hijau siap dipesan lewat aplikasi"
-                className="w-full aspect-[4/3] object-cover rounded-xl"
-              />
+            <div className="w-full max-w-md rounded-3xl overflow-hidden shadow-lg bg-surface-container-lowest p-3 border border-white/70">
+              <div data-blob-reveal className="rounded-2xl overflow-hidden">
+                <DishImage
+                  src={IMAGES.esTehSerai}
+                  alt="Minuman segar Dapur Hijau siap dipesan lewat aplikasi"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. Ikuti Instagram */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+      {/* 6. Ikuti Instagram (Glowtide Ambient Horizontal Marquee Loop with Pause-on-Hover) */}
+      <section className="py-12 md:py-16 overflow-hidden">
+        <div
+          data-reveal
+          className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6"
+        >
           <h2 className="font-display text-xl sm:text-2xl font-semibold text-on-surface">
             Ikuti Instagram{' '}
             <button
               type="button"
               onClick={() => onSelectView('galeri')}
-              className="text-primary hover:underline cursor-pointer"
+              className="glow-link text-primary cursor-pointer"
             >
               @dapurhijau.id
             </button>
           </h2>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-          {INSTAGRAM_TILES.map((tile, idx) => (
-            <button
-              key={tile.alt}
-              type="button"
-              onClick={() => onSelectView('galeri')}
-              className={`aspect-square rounded-xl overflow-hidden bg-surface-container group cursor-pointer ${
-                idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-              }`}
-            >
-              <DishImage
-                src={tile.img}
-                alt={tile.alt}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            </button>
-          ))}
+
+        <div data-glow-marquee className="glow-marquee py-2">
+          <div className="glow-marquee-track gap-4">
+            {[...INSTAGRAM_TILES, ...INSTAGRAM_TILES].map((tile, idx) => (
+              <button
+                key={`${tile.alt}-${idx}`}
+                type="button"
+                aria-hidden={idx >= INSTAGRAM_TILES.length ? true : undefined}
+                tabIndex={idx >= INSTAGRAM_TILES.length ? -1 : 0}
+                onClick={() => onSelectView('galeri')}
+                className="w-52 sm:w-64 aspect-square shrink-0 rounded-2xl overflow-hidden bg-surface-container shadow-sm hover:shadow-lg transition-shadow group cursor-pointer"
+              >
+                <DishImage
+                  src={tile.img}
+                  alt={tile.alt}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -414,7 +470,7 @@ export function HomeView({
       <button
         type="button"
         onClick={() => onAddPromoToCart(PROMO_OFFERS[0])}
-        className="hidden sm:inline-flex fixed right-6 bottom-6 z-40 items-center gap-2 bg-primary text-on-primary text-sm font-semibold px-5 py-3 rounded-full shadow-lg hover:bg-primary-container transition-colors cursor-pointer"
+        className="glow-btn hidden sm:inline-flex fixed right-6 bottom-6 z-40 items-center gap-2 bg-primary text-on-primary text-sm font-semibold px-5 py-3 rounded-full shadow-xl cursor-pointer"
       >
         <Bike className="w-4 h-4" />
         <span>Pesan Sekarang</span>
